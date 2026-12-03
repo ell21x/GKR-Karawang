@@ -21,7 +21,7 @@
   <meta name="author" content="Paroki Kristus Raja Karawang">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="language" content="Indonesian">
-  <meta name="theme-color" content="#7B1C2E">
+  <meta name="theme-color" content="#3D1A5B">
   <meta name="geo.region" content="ID-JB">
   <meta name="geo.placename" content="Karawang, Jawa Barat, Indonesia">
   <meta name="geo.position" content="-6.315867;107.308994">
@@ -392,9 +392,440 @@
     }
   </style>
 
+  <!-- ═══════════════════════════════════════════════════════
+       TEMA ADVEN 2026
+       Menonaktifkan: hapus class "advent-theme" pada <body>,
+       lalu hapus section #adven dan blok <style id="advent-theme"> ini.
+  ═══════════════════════════════════════════════════════ -->
+  <style id="advent-theme">
+    body.advent-theme {
+      --adv-950: #241035;
+      --adv-900: #2b1140;
+      --adv-800: #3d1a5b;
+      --adv-700: #4a1f6e;
+      --adv-600: #5b2c86;
+      --adv-500: #7b4fa8;
+      --adv-400: #9a6bc4;
+      --adv-300: #c9aee3;
+      --adv-200: #e2d3f2;
+      --adv-100: #f0e7fa;
+      --adv-50:  #faf7fd;
+      --adv-gold: #d9a441;
+      --adv-gold-light: #f0cf8f;
+      --adv-pink: #c97fa4;
+    }
+
+    /* ── Topbar & navbar ── */
+    body.advent-theme .nav-left,
+    body.advent-theme .nav-right { width: auto !important; }
+    body.advent-theme .topbar {
+      background: linear-gradient(90deg, #2b1140, #5b2c86) !important;
+    }
+    body.advent-theme .navbar {
+      border-bottom-color: #7b4fa8 !important;
+      box-shadow: 0 3px 20px rgba(43, 17, 64, .14) !important;
+    }
+    body.advent-theme .hamburger { color: #4a1f6e !important; }
+    body.advent-theme .hamburger:hover { background: rgba(123, 79, 168, .12) !important; }
+    body.advent-theme .brand span { color: #3d1a5b !important; }
+    body.advent-theme .search-btn {
+      border-color: #7b4fa8 !important;
+      color: #4a1f6e !important;
+    }
+    body.advent-theme .search-btn:hover {
+      background: #5b2c86 !important;
+      color: #fff !important;
+    }
+    body.advent-theme .search-panel { border-bottom-color: #5b2c86 !important; }
+    body.advent-theme .search-input-wrap { border-color: #7b4fa8 !important; }
+    body.advent-theme .search-input-wrap button { background: #4a1f6e !important; }
+    body.advent-theme .search-input-wrap button:hover { background: #5b2c86 !important; }
+    body.advent-theme .search-input-wrap input { color: #2b1140 !important; }
+    body.advent-theme .search-result-item {
+      background: #faf7fd !important;
+      border-color: rgba(123, 79, 168, .18) !important;
+      color: #2b1140 !important;
+    }
+    body.advent-theme .search-result-item:hover { background: #f0e7fa !important; }
+    body.advent-theme .search-result-icon {
+      background: linear-gradient(135deg, #9a6bc4, #4a1f6e) !important;
+    }
+    body.advent-theme .search-result-text strong { color: #3d1a5b !important; }
+    body.advent-theme .search-result-text span { color: #6b5a80 !important; }
+
+    /* ── Hero ── */
+    body.advent-theme .hero-header {
+      background:
+        linear-gradient(rgba(30, 12, 48, .74), rgba(43, 17, 64, .74)),
+        url("jbackgroundgereja.jpg") !important;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+    .hero-advent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #e2c489;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .hero-advent-pill::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: rgba(226, 196, 137, .65);
+    }
+
+    /* ── Side menu ── */
+    body.advent-theme .side-menu {
+      background: linear-gradient(180deg, #2b1140 0%, #4a1f6e 100%) !important;
+    }
+
+    /* ── Tombol utama ── */
+    body.advent-theme .tombol-section button { background-color: #4a1f6e !important; }
+    body.advent-theme .tombol-section button:hover { background-color: #6b3f96 !important; }
+    body.advent-theme .full-btn { background-color: #4a1f6e !important; }
+    body.advent-theme .full-btn:hover { background-color: #5b2c86 !important; }
+    body.advent-theme .btn-link { background: #5b2c86 !important; }
+    body.advent-theme .btn-link:hover { background: #4a1f6e !important; }
+
+    body.advent-theme .sidebar .tombol-section button,
+    body.advent-theme .sidebar .btn-box .full-btn,
+    body.advent-theme .sidebar .tombol-section .btn-link {
+      background: linear-gradient(135deg, #4a1f6e, #7b4fa8) !important;
+      box-shadow: 0 4px 16px rgba(43, 17, 64, .22) !important;
+    }
+    body.advent-theme .sidebar .tombol-section button:hover,
+    body.advent-theme .sidebar .btn-box .full-btn:hover,
+    body.advent-theme .sidebar .tombol-section .btn-link:hover {
+      background: linear-gradient(135deg, #5b2c86, #9a6bc4) !important;
+      box-shadow: 0 8px 24px rgba(43, 17, 64, .32) !important;
+    }
+
+    /* ── Label & aksen ── */
+    body.advent-theme .sidebar-divider {
+      color: #5b2c86 !important;
+      border-bottom-color: rgba(123, 79, 168, .22) !important;
+    }
+    body.advent-theme .welcome-text { color: #7a5f92 !important; }
+
+    body.advent-theme .sorotan-bar::before,
+    body.advent-theme .sorotan-bar::after {
+      background: linear-gradient(90deg, transparent, #c9aee3, transparent) !important;
+    }
+    body.advent-theme .sorotan-label {
+      color: #5b2c86 !important;
+      border-color: #d9c8ec !important;
+      background: #faf7fd !important;
+    }
+
+    body.advent-theme .pastoral-kap { color: #8e5bb5 !important; }
+    body.advent-theme .pastoral-judul { color: #3d1a5b !important; }
+    body.advent-theme .pastoral-divider {
+      background: linear-gradient(90deg, #4a1f6e, #c9aee3) !important;
+    }
+    body.advent-theme .pastoral-sub { color: #5c4570 !important; }
+    body.advent-theme .pastoral-kategori {
+      color: #5b2c86 !important;
+      background: #f0e7fa !important;
+    }
+    body.advent-theme .pastoral-baca-link,
+    body.advent-theme .artikel-baca-btn {
+      background: linear-gradient(135deg, #4a1f6e, #7b4fa8) !important;
+      color: #fff !important;
+      border-bottom-color: transparent !important;
+    }
+    body.advent-theme .pastoral-baca-link:hover,
+    body.advent-theme .artikel-baca-btn:hover {
+      background: linear-gradient(135deg, #5b2c86, #9a6bc4) !important;
+    }
+
+    body.advent-theme .artikel-kap { color: #8e5bb5 !important; }
+    body.advent-theme .artikel-judul { color: #2b1140 !important; }
+    body.advent-theme .artikel-sub { color: #5c4570 !important; }
+    body.advent-theme .artikel-divider {
+      background: linear-gradient(90deg, #4a1f6e, #d9a441) !important;
+    }
+    body.advent-theme .artikel-meta { color: #7a5f92 !important; }
+
+    /* ── Sidebar: kategori & kalender liturgi ── */
+    body.advent-theme .kategori-card {
+      border-color: rgba(123, 79, 168, .16) !important;
+      color: #3d1a5b !important;
+    }
+    body.advent-theme .kategori-icon-text {
+      background: linear-gradient(135deg, #4a1f6e, #7b4fa8) !important;
+    }
+    body.advent-theme .kategori-sub { color: #7a5f92 !important; }
+    body.advent-theme .sidebar-pastoral-more { color: #5b2c86 !important; }
+
+    body.advent-theme .liturgi-card {
+      background: linear-gradient(135deg, #faf7fd, #f0e7fa) !important;
+      border-color: rgba(123, 79, 168, .18) !important;
+      box-shadow: 0 4px 18px rgba(43, 17, 64, .1) !important;
+    }
+    body.advent-theme .liturgi-musim-label {
+      color: #5b2c86 !important;
+      background: rgba(123, 79, 168, .12) !important;
+    }
+    body.advent-theme .liturgi-tanggal,
+    body.advent-theme .liturgi-nama { color: #3d1a5b !important; }
+    body.advent-theme .liturgi-desc { color: #6b5a80 !important; }
+    body.advent-theme .liturgi-bacaan-label { color: #5b2c86 !important; }
+    body.advent-theme .liturgi-bacaan-item {
+      border-left-color: rgba(123, 79, 168, .35) !important;
+      background: rgba(255, 255, 255, .65) !important;
+    }
+    body.advent-theme .liturgi-ekatolik-btn {
+      color: #5b2c86 !important;
+      border-color: rgba(123, 79, 168, .3) !important;
+      background: rgba(123, 79, 168, .06) !important;
+    }
+    body.advent-theme .liturgi-ekatolik-btn:hover { background: rgba(123, 79, 168, .14) !important; }
+    body.advent-theme .liturgi-ekatolik-btn svg { stroke: #5b2c86 !important; }
+
+    body.advent-theme .dot.active { background: #5b2c86 !important; }
+
+    /* ── Latar section ── */
+    body.advent-theme .main-content .pastoral-artikel-section { background: #faf7fd !important; }
+    body.advent-theme #pengumuman { background: #faf7fd !important; }
+    body.advent-theme #pengumuman > h2 { color: #3d1a5b !important; }
+    body.advent-theme .lokasi { background: #f3eefb !important; }
+    body.advent-theme .artikel-home { background: #f6f1fb !important; }
+
+    /* ── Footer & counter ── */
+    body.advent-theme footer {
+      background: linear-gradient(135deg, #2b1140, #4a1f6e) !important;
+    }
+    body.advent-theme .visitor-led {
+      background: linear-gradient(135deg, #2b1140, #5b2c86) !important;
+    }
+    body.advent-theme .led-digit {
+      color: #f0cf8f !important;
+      border-color: rgba(217, 164, 65, .22) !important;
+      box-shadow: 0 0 12px rgba(217, 164, 65, .3), inset 0 0 8px rgba(0, 0, 0, .5) !important;
+    }
+
+    /* ── Banner Adven ── */
+    .advent-banner {
+      position: relative;
+      margin: 0 0 28px;
+      padding: 24px 34px 22px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #2c1443;
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(0, 0, 0, .07));
+      border: 1px solid rgba(217, 164, 65, .18);
+      color: #fff;
+      opacity: 1 !important;
+      transform: none !important;
+      scroll-margin-top: 96px;
+    }
+    .advent-banner::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(217, 164, 65, .15);
+      border-radius: 9px;
+      pointer-events: none;
+    }
+    .advent-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, .13);
+    }
+    .advent-liturgi {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .38);
+    }
+    .advent-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 32px;
+      align-items: center;
+    }
+    .advent-copy { position: relative; z-index: 1; min-width: 0; }
+
+    .advent-kicker {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #cf9f4a;
+    }
+
+    .advent-banner h2 {
+      margin: 0 0 14px;
+      font-family: 'Poppins', 'DM Sans', Arial, sans-serif !important;
+      font-size: clamp(24px, 2.5vw, 30px);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: 0;
+      color: #fff;
+      text-wrap: balance;
+    }
+    .advent-lead {
+      max-width: 46ch;
+      margin: 0 0 26px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, .72);
+    }
+
+    .advent-weeks {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid rgba(255, 255, 255, .16);
+      border-bottom: 1px solid rgba(255, 255, 255, .16);
+    }
+    .advent-week {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 14px 13px 0;
+      border-left: 1px solid rgba(255, 255, 255, .12);
+      background-repeat: no-repeat;
+      background-position: top left;
+      background-size: 100% 2px;
+      transition: opacity .25s;
+    }
+    .advent-week + .advent-week { padding-left: 14px; }
+    .advent-week:first-child { border-left: 0; }
+    .advent-week .aw-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .5);
+    }
+    .advent-week .aw-date {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, .92);
+    }
+    .advent-week .aw-theme {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, .42);
+    }
+    .advent-week.is-past { opacity: .55; }
+    .advent-week.is-current {
+      background-image: linear-gradient(#c99a3f, #c99a3f);
+    }
+    .advent-week.is-current .aw-num { color: #cf9f4a; }
+    .advent-week.is-current .aw-date { color: #fff; }
+    .advent-week.is-current .aw-theme { color: rgba(255, 255, 255, .6); }
+
+    .advent-footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+    }
+    .advent-status {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px;
+      letter-spacing: .01em;
+      color: rgba(255, 255, 255, .62);
+    }
+    .advent-natal {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    .advent-art {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 30px;
+      border-left: 1px solid rgba(255, 255, 255, .1);
+    }
+    .advent-art svg {
+      display: block;
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+    }
+    .advent-art .adv-flame,
+    .advent-art .adv-flame-glow { opacity: 0; transition: opacity .45s ease; }
+    .advent-art .adv-candle.is-lit .adv-flame { opacity: 1; }
+    .advent-art .adv-candle.is-lit .adv-flame-glow { opacity: .3; }
+    @media (prefers-reduced-motion: no-preference) {
+      .advent-art .adv-candle.is-lit .adv-flame {
+        transform-box: fill-box;
+        transform-origin: bottom center;
+        animation: advFlicker 2.6s ease-in-out infinite;
+      }
+      @keyframes advFlicker {
+        0%, 100% { transform: scale(1, 1); }
+        45% { transform: scale(1.06, .96); }
+        70% { transform: scale(.97, 1.04); }
+      }
+    }
+
+    @media (max-width: 1120px) {
+      .advent-banner { padding: 22px 26px 20px; }
+      .advent-body { grid-template-columns: 1fr; gap: 0; }
+      .advent-art {
+        order: -1;
+        margin: 0 auto 16px;
+        max-width: 158px;
+        padding-left: 0;
+        border-left: 0;
+      }
+      .advent-art svg { max-width: 158px; }
+    }
+    @media (max-width: 560px) {
+      .advent-banner { padding: 20px 18px 18px; }
+      .advent-meta { margin-bottom: 16px; padding-bottom: 10px; }
+      .advent-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .advent-week { padding: 12px 0 13px; border-left: 0; }
+      .advent-week + .advent-week { padding-left: 0; }
+      .advent-week:nth-child(2n) {
+        padding-left: 14px;
+        border-left: 1px solid rgba(255, 255, 255, .12);
+      }
+      .advent-week:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .12); }
+      .advent-art,
+      .advent-art svg { max-width: 144px; }
+      .advent-banner h2 { font-size: 21px; }
+      .advent-footer { align-items: flex-start; }
+    }
+  </style>
+
 </head>
 
-<body>
+<body class="advent-theme">
 
 <!-- TOP BAR -->
 <div class="topbar">
@@ -428,6 +859,7 @@
 <!-- SIDE MENU -->
 <nav class="side-menu" id="sideMenu" aria-label="Menu Paroki Kristus Raja Karawang">
   <a href="#beranda" title="Beranda Paroki Kristus Raja Karawang">Beranda</a>
+  <a href="#adven" title="Masa Adven 2026 Paroki Kristus Raja Karawang">Masa Adven</a>
   <a href="#pengumuman" title="Pengumuman Paroki Kristus Raja Karawang">Pengumuman</a>
   <a href="#kegiatan" title="Kegiatan Pastoral Paroki Kristus Raja Karawang">Kegiatan Pastoral</a>
   <a href="ladaftarwilayah.html" title="Daftar Wilayah Paroki Kristus Raja Karawang">Daftar Wilayah</a>
@@ -455,6 +887,7 @@
     <img src="logoparoki.png" alt="Logo Paroki Kristus Raja">
   </div>
   <div class="hero-text">
+    <div class="hero-advent-pill">Masa Adven 2026</div>
     <h1>Paroki Kristus Raja Karawang</h1>
     <p>Gereja Katolik – Keuskupan Bandung</p>
   </div>
@@ -464,10 +897,191 @@
 <div class="layout">
   <div class="main-content">
 
+    <!-- ═══════════════════════════════════════════
+         BANNER ADVEN 2026
+    ═══════════════════════════════════════════ -->
+    <section class="advent-banner" id="adven" aria-labelledby="adventTitle">
+      <div class="advent-meta">
+        <span class="advent-kicker">Masa Adven 2026</span>
+        <span class="advent-liturgi">Tahun Liturgi B</span>
+      </div>
+
+      <div class="advent-body">
+        <div class="advent-copy">
+          <h2 id="adventTitle">Siapkan Jalan bagi Tuhan</h2>
+          <p class="advent-lead">Empat minggu penuh pengharapan menyambut kelahiran Kristus. Mari hidupkan kembali doa, puasa, dan belas kasih di tengah keluarga serta lingkungan.</p>
+
+          <ol class="advent-weeks" aria-label="Empat Minggu Adven">
+            <li class="advent-week" data-week="1">
+              <span class="aw-num">Minggu I</span>
+              <span class="aw-date">29 Nov</span>
+              <span class="aw-theme">Pengharapan</span>
+            </li>
+            <li class="advent-week" data-week="2">
+              <span class="aw-num">Minggu II</span>
+              <span class="aw-date">6 Des</span>
+              <span class="aw-theme">Damai</span>
+            </li>
+            <li class="advent-week" data-week="3">
+              <span class="aw-num">Minggu III</span>
+              <span class="aw-date">13 Des</span>
+              <span class="aw-theme">Sukacita</span>
+            </li>
+            <li class="advent-week" data-week="4">
+              <span class="aw-num">Minggu IV</span>
+              <span class="aw-date">20 Des</span>
+              <span class="aw-theme">Kasih</span>
+            </li>
+          </ol>
+
+          <div class="advent-footer">
+            <span class="advent-status" id="adventStatus">26 hari menuju Natal</span>
+            <span class="advent-natal">Natal &middot; 25 Desember 2026</span>
+          </div>
+        </div>
+
+        <div class="advent-art" aria-hidden="true">
+          <svg viewBox="0 0 200 200" focusable="false">
+            <defs>
+              <path id="advLeaf" d="M0 0 C3.9 -5.6 4.2 -14 0 -19.5 C-4.2 -14 -3.9 -5.6 0 0 Z"/>
+              <linearGradient id="advPurple" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#4c2373"/>
+                <stop offset="48%" stop-color="#7b4fa8"/>
+                <stop offset="100%" stop-color="#4c2373"/>
+              </linearGradient>
+              <linearGradient id="advPink" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8d4a6d"/>
+                <stop offset="48%" stop-color="#c97fa4"/>
+                <stop offset="100%" stop-color="#8d4a6d"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Dasar wreath -->
+            <circle cx="100" cy="102" r="70" fill="none" stroke="#2a4a33" stroke-width="8"/>
+
+            <!-- Dedaunan luar -->
+            <g>
+              <use href="#advLeaf" transform="translate(100 34) rotate(102) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(117.6 36.3) rotate(117) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(134 43.1) rotate(132) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(148.1 53.9) rotate(147) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(158.9 68) rotate(162) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(165.7 84.4) rotate(177) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(168 102) rotate(192) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(165.7 119.6) rotate(207) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(158.9 136) rotate(222) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(148.1 150.1) rotate(237) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(134 160.9) rotate(252) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(117.6 167.7) rotate(267) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(100 170) rotate(282) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(82.4 167.7) rotate(297) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(66 160.9) rotate(312) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(51.9 150.1) rotate(327) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(41.1 136) rotate(342) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(34.3 119.6) rotate(357) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(32 102) rotate(372) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(34.3 84.4) rotate(387) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(41.1 68) rotate(402) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(51.9 53.9) rotate(417) scale(0.98)" fill="#4d8459"/>
+              <use href="#advLeaf" transform="translate(66 43.1) rotate(432) scale(0.98)" fill="#447a50"/>
+              <use href="#advLeaf" transform="translate(82.4 36.3) rotate(447) scale(0.98)" fill="#4d8459"/>
+            </g>
+
+            <!-- Dedaunan dalam -->
+            <g>
+              <use href="#advLeaf" transform="translate(107.3 46.5) rotate(85.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(121.4 50.3) rotate(100.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(134.1 57.6) rotate(115.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(144.4 67.9) rotate(130.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(151.7 80.6) rotate(145.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(155.5 94.7) rotate(160.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(155.5 109.3) rotate(175.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(151.7 123.4) rotate(190.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(144.4 136.1) rotate(205.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(134.1 146.4) rotate(220.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(121.4 153.7) rotate(235.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(107.3 157.5) rotate(250.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(92.7 157.5) rotate(265.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(78.6 153.7) rotate(280.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(65.9 146.4) rotate(295.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(55.6 136.1) rotate(310.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(48.3 123.4) rotate(325.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(44.5 109.3) rotate(340.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(44.5 94.7) rotate(355.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(48.3 80.6) rotate(370.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(55.6 67.9) rotate(385.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(65.9 57.6) rotate(400.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(78.6 50.3) rotate(415.5) scale(0.9)" fill="#33603e"/>
+              <use href="#advLeaf" transform="translate(92.7 46.5) rotate(430.5) scale(0.9)" fill="#33603e"/>
+            </g>
+
+            <!-- Minggu I -->
+            <g class="adv-candle" data-week="1">
+              <ellipse cx="51.9" cy="55.2" rx="7.5" ry="2.4" fill="#a9863f"/>
+              <rect x="46.9" y="23.9" width="10" height="30" rx="1.2" fill="url(#advPurple)"/>
+              <rect x="46.9" y="23.9" width="10" height="2.8" rx="1.2" fill="#d9c2ef" opacity=".4"/>
+              <line x1="51.9" y1="19.9" x2="51.9" y2="23.9" stroke="#c9b79b" stroke-width="1.3" stroke-linecap="round"/>
+              <circle class="adv-flame-glow" cx="51.9" cy="18.9" r="9" fill="#e8b45a"/>
+              <g transform="translate(51.9 19.5)">
+                <g class="adv-flame">
+                  <path d="M0 0 C2.8 -4.6 3.2 -8.6 1.6 -11 C0.8 -12.1 -0.8 -12.1 -1.6 -11 C-3.2 -8.6 -2.8 -4.6 0 0 Z" fill="#f2b95f"/>
+                  <path d="M0 -3 C1.2 -5.6 1.4 -8 0.7 -9.6 C0.3 -10.3 -0.3 -10.3 -0.7 -9.6 C-1.4 -8 -1.2 -5.6 0 -3 Z" fill="#fff3d0" opacity=".7"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Minggu II -->
+            <g class="adv-candle" data-week="2">
+              <ellipse cx="148.1" cy="55.2" rx="7.5" ry="2.4" fill="#a9863f"/>
+              <rect x="143.1" y="23.9" width="10" height="30" rx="1.2" fill="url(#advPurple)"/>
+              <rect x="143.1" y="23.9" width="10" height="2.8" rx="1.2" fill="#d9c2ef" opacity=".4"/>
+              <line x1="148.1" y1="19.9" x2="148.1" y2="23.9" stroke="#c9b79b" stroke-width="1.3" stroke-linecap="round"/>
+              <circle class="adv-flame-glow" cx="148.1" cy="18.9" r="9" fill="#e8b45a"/>
+              <g transform="translate(148.1 19.5)">
+                <g class="adv-flame">
+                  <path d="M0 0 C2.8 -4.6 3.2 -8.6 1.6 -11 C0.8 -12.1 -0.8 -12.1 -1.6 -11 C-3.2 -8.6 -2.8 -4.6 0 0 Z" fill="#f2b95f"/>
+                  <path d="M0 -3 C1.2 -5.6 1.4 -8 0.7 -9.6 C0.3 -10.3 -0.3 -10.3 -0.7 -9.6 C-1.4 -8 -1.2 -5.6 0 -3 Z" fill="#fff3d0" opacity=".7"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Minggu III - Gaudete -->
+            <g class="adv-candle" data-week="3">
+              <ellipse cx="148.1" cy="151.4" rx="7.5" ry="2.4" fill="#a9863f"/>
+              <rect x="143.1" y="120.1" width="10" height="30" rx="1.2" fill="url(#advPink)"/>
+              <rect x="143.1" y="120.1" width="10" height="2.8" rx="1.2" fill="#f0d2e1" opacity=".45"/>
+              <line x1="148.1" y1="116.1" x2="148.1" y2="120.1" stroke="#c9b79b" stroke-width="1.3" stroke-linecap="round"/>
+              <circle class="adv-flame-glow" cx="148.1" cy="115.1" r="9" fill="#e8b45a"/>
+              <g transform="translate(148.1 115.7)">
+                <g class="adv-flame">
+                  <path d="M0 0 C2.8 -4.6 3.2 -8.6 1.6 -11 C0.8 -12.1 -0.8 -12.1 -1.6 -11 C-3.2 -8.6 -2.8 -4.6 0 0 Z" fill="#f2b95f"/>
+                  <path d="M0 -3 C1.2 -5.6 1.4 -8 0.7 -9.6 C0.3 -10.3 -0.3 -10.3 -0.7 -9.6 C-1.4 -8 -1.2 -5.6 0 -3 Z" fill="#fff3d0" opacity=".7"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Minggu IV -->
+            <g class="adv-candle" data-week="4">
+              <ellipse cx="51.9" cy="151.4" rx="7.5" ry="2.4" fill="#a9863f"/>
+              <rect x="46.9" y="120.1" width="10" height="30" rx="1.2" fill="url(#advPurple)"/>
+              <rect x="46.9" y="120.1" width="10" height="2.8" rx="1.2" fill="#d9c2ef" opacity=".4"/>
+              <line x1="51.9" y1="116.1" x2="51.9" y2="120.1" stroke="#c9b79b" stroke-width="1.3" stroke-linecap="round"/>
+              <circle class="adv-flame-glow" cx="51.9" cy="115.1" r="9" fill="#e8b45a"/>
+              <g transform="translate(51.9 115.7)">
+                <g class="adv-flame">
+                  <path d="M0 0 C2.8 -4.6 3.2 -8.6 1.6 -11 C0.8 -12.1 -0.8 -12.1 -1.6 -11 C-3.2 -8.6 -2.8 -4.6 0 0 Z" fill="#f2b95f"/>
+                  <path d="M0 -3 C1.2 -5.6 1.4 -8 0.7 -9.6 C0.3 -10.3 -0.3 -10.3 -0.7 -9.6 C-1.4 -8 -1.2 -5.6 0 -3 Z" fill="#fff3d0" opacity=".7"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
     <h4 class="welcome-text">Salve saudara/i yang terkasih</h4>
 
-    <img src="oscc.jpeg" alt="Jadwal Pekan Suci Paroki Kristus Raja Karawang" style="width:100%; margin-bottom:15px;">
-    <img src="OSC.jpeg" alt="Jadwal Pekan Suci Paroki Kristus Raja Karawang" style="width:100%; margin-bottom:15px;">
+    <img src="OSC.jpeg" alt="100 Tahun Crosiers Paroki Kristus Raja Karawang" style="width:100%; margin-bottom:15px;">
 
     <!-- Slideshow Pengumuman -->
     <section class="lokasi" id="pengumuman" style="background:#fff8f0; border-radius:16px; margin-bottom:24px; padding:30px 20px;">
@@ -513,6 +1127,23 @@
       <!-- Grid semua kegiatan pastoral -->
       <div class="pastoral-grid-wrap">
         <div class="pastoral-grid" id="pastoralGrid">
+
+        <!-- HPS & Pesta Nama 2026 -->
+        <a href="artikelhps2026.html" class="pastoral-card pastoral-card-featured">
+          <div class="pastoral-card-img">
+            <img src="hps2026-featured.jpg" alt="HPS &amp; Pesta Nama 2026">
+          </div>
+          <div class="pastoral-card-info">
+            <div class="pastoral-meta-row">
+              <span class="pastoral-kategori">Liturgi &amp; Perayaan</span>
+              <span class="pastoral-dot-sep">·</span>
+              <span class="pastoral-tanggal">22 Nov 2026</span>
+            </div>
+            <h4>Pesta Nama Paroki &amp; Hari Pangan Sedunia 2026</h4>
+            <p>Sinodalitas: Mendengarkan Suara Bumi dan Penghuninya — perayaan syukur dalam nuansa adat Jawa dan keberagaman budaya.</p>
+            <span class="pastoral-baca-link">Baca Selengkapnya</span>
+          </div>
+        </a>
 
         <!-- HPS & Pesta Nama (dipindah ke sini) -->
         <a href="lakegiatan2.html" class="pastoral-card pastoral-card-featured">
@@ -1234,6 +1865,7 @@ const searchData = [
   { icon: 'Peta',      title: 'Lokasi Gereja', desc: 'Peta dan lokasi Gereja Kristus Raja Karawang', anchor: '#lokasi' },
   { icon: 'Sejarah',   title: 'Sejarah Gereja', desc: 'Mengenal sejarah Gereja Katolik Kristus Raja', url: 'aboutereja11.html' },
   { icon: 'HPS',       title: 'HPS & Pesta Nama', desc: 'Kegiatan HPS 23 November 2025', url: 'lakegiatan2.html' },
+  { icon: 'HPS',       title: 'Pesta Nama & HPS 2026', desc: 'Liputan perayaan 22 November 2026', url: 'artikelhps2026.html' },
   { icon: 'Pastoral',  title: 'Fokus Pastoral 2026–2030', desc: 'Program pastoral 5 tahun ke depan', url: 'kegiatan4.html' },
   { icon: 'Komsos',    title: 'Pelatihan Kamera Komsos', desc: 'Pelatihan kamera 28 Februari 2026', url: 'kegiatan5.html' },
   { icon: 'APP',       title: 'APP Lingkungan', desc: 'APP Lingkungan 22 Februari 2026', url: 'apppekanpertama.html' },
@@ -1866,6 +2498,54 @@ reveals.forEach(el => revealObs.observe(el));
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
   Keluar Editor
 </button>
+
+<script>
+/* ── Banner Adven: tandai minggu berjalan & nyalakan lilin ── */
+(function () {
+  var banner = document.getElementById('adven');
+  if (!banner) return;
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  var year = today.getFullYear();
+  var nov30 = new Date(year, 10, 30);
+  var advent1 = new Date(year, 10, 30 - nov30.getDay());
+  var christmas = new Date(year, 11, 25);
+  var dayMs = 86400000;
+
+  var week = Math.floor((today - advent1) / (7 * dayMs)) + 1;
+  if (today < advent1) week = 0;
+  if (today >= christmas) week = 5;
+
+  var weeks = banner.querySelectorAll('.advent-week');
+  var candles = banner.querySelectorAll('.adv-candle');
+
+  weeks.forEach(function (el) {
+    var w = parseInt(el.getAttribute('data-week'), 10);
+    el.classList.toggle('is-current', w === week);
+    el.classList.toggle('is-past', week > w);
+  });
+
+  candles.forEach(function (el) {
+    var w = parseInt(el.getAttribute('data-week'), 10);
+    el.classList.toggle('is-lit', week >= w);
+  });
+
+  var status = document.getElementById('adventStatus');
+  if (!status) return;
+
+  var label = ['I', 'II', 'III', 'IV'];
+  var daysToChristmas = Math.round((christmas - today) / dayMs);
+
+  if (week >= 1 && week <= 4) {
+    status.textContent = 'Adven ' + label[week - 1] + ' · ' + daysToChristmas + ' hari menuju Natal';
+  } else if (week === 0) {
+    status.textContent = daysToChristmas + ' hari menuju Natal';
+  } else {
+    status.textContent = 'Selamat Natal ' + christmas.getFullYear();
+  }
+})();
+</script>
 
 </body>
 </html>
