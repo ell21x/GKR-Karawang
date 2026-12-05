@@ -7734,6 +7734,19 @@ body.editor-active .fab-keluar-editor {
 }
 .ep-btn-exit:hover { background: #fce4e0; }
 
+/* ═══════════════════════════════════════════════════════════════
+   NAVBAR — lebar nav kiri/kanan mengikuti isi
+   (menimpa aturan lama .nav-left/.nav-right { width:60px }
+   yang membuat nama paroki terpotong jadi 3 baris)
+═══════════════════════════════════════════════════════════════ */
+.nav-left,
+.nav-right {
+  width: auto !important;
+}
+.brand span {
+  white-space: nowrap;
+}
+
 /* ── TEXTAREA ISI ARTIKEL ── */
 #pasIsi {
   min-height: 160px;

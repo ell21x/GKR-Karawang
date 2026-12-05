@@ -393,11 +393,17 @@
   </style>
 
   <!-- ═══════════════════════════════════════════════════════
-       TEMA ADVEN 2026
-       Menonaktifkan: hapus class "advent-theme" pada <body>,
-       lalu hapus section #adven dan blok <style id="advent-theme"> ini.
+       TEMA ADVEN — otomatis mengikuti tanggal
+       Aktif sendiri dari Adven I s/d 24 Desember tiap tahun
+       (lihat script tepat setelah <body>), lalu nonaktif lagi
+       dan situs kembali memakai warna aslinya.
   ═══════════════════════════════════════════════════════ -->
   <style id="advent-theme">
+    /* Di luar masa Adven: sembunyikan banner & semua penanda Adven */
+    html.advent-off #adven,
+    html.advent-off .hero-advent-pill,
+    html.advent-off [data-adven-nav] { display: none !important; }
+
     body.advent-theme {
       --adv-950: #241035;
       --adv-900: #2b1140;
@@ -834,6 +840,42 @@
 </head>
 
 <body class="advent-theme">
+<script>
+/* ── Tema Adven otomatis: aktif hanya dari Adven I sampai 24 Desember ── */
+(function () {
+  var now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var y = now.getFullYear();
+  var nov30 = new Date(y, 10, 30);
+  var advent1 = new Date(y, 10, 30 - nov30.getDay());
+  var natal = new Date(y, 11, 25);
+  var aktif = now >= advent1 && now < natal;
+
+  window.__adven = { aktif: aktif, tahun: y, advent1: advent1, natal: natal };
+
+  /* Ikuti pergantian tanggal walau halaman dibiarkan terbuka lama.
+     Dilewati saat mode editor aktif supaya isian tidak hilang. */
+  var hariIni = now.getTime();
+  setInterval(function () {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    if (d.getTime() === hariIni) return;
+    var fab = document.getElementById('btnKeluarEditor');
+    if (fab && !fab.classList.contains('fab-hidden')) return;
+    location.reload();
+  }, 60000);
+
+  if (aktif) {
+    document.documentElement.className += ' advent-on';
+    return;
+  }
+
+  document.documentElement.className += ' advent-off';
+  document.body.className = document.body.className.replace(/\badvent-theme\b/g, '').trim();
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', '#7B1C2E');
+})();
+</script>
 
 <!-- TOP BAR -->
 <div class="topbar">
@@ -867,7 +909,7 @@
 <!-- SIDE MENU -->
 <nav class="side-menu" id="sideMenu" aria-label="Menu Paroki Kristus Raja Karawang">
   <a href="#beranda" title="Beranda Paroki Kristus Raja Karawang">Beranda</a>
-  <a href="#adven" title="Masa Adven 2026 Paroki Kristus Raja Karawang">Masa Adven</a>
+  <a href="#adven" data-adven-nav title="Masa Adven Paroki Kristus Raja Karawang">Masa Adven</a>
   <a href="#pengumuman" title="Pengumuman Paroki Kristus Raja Karawang">Pengumuman</a>
   <a href="#kegiatan" title="Kegiatan Pastoral Paroki Kristus Raja Karawang">Kegiatan Pastoral</a>
   <a href="ladaftarwilayah.html" title="Daftar Wilayah Paroki Kristus Raja Karawang">Daftar Wilayah</a>
@@ -1153,19 +1195,34 @@
           </div>
         </a>
 
-        <!-- HPS & Pesta Nama (dipindah ke sini) -->
-        <a href="lakegiatan2.html" class="pastoral-card pastoral-card-featured">
+        <a href="artikelpdpkk.html" class="pastoral-card">
           <div class="pastoral-card-img">
-            <img src="lhps4.jpg" alt="HPS & Pesta Nama">
+            <img src="artpdpkk.jpeg" alt="PDPKK GKR ">
           </div>
           <div class="pastoral-card-info">
             <div class="pastoral-meta-row">
-              <span class="pastoral-kategori">Liturgi &amp; Perayaan</span>
+              <span class="pastoral-kategori">Komsos GKR</span>
               <span class="pastoral-dot-sep">·</span>
-              <span class="pastoral-tanggal">23 Nov 2025</span>
+              <span class="pastoral-tanggal">20 Nov 2026</span>
             </div>
-            <h4>HPS &amp; Pesta Nama Paroki Kristus Raja Karawang</h4>
-            <p>Umat Paroki Kristus Raja merayakan Hari Pangan Sedunia (HPS) dan Pesta Nama dengan penuh sukacita dan iman.</p>
+            <h4>Berjalan dalam Terang Menuju Rumah Bapa di Surga: PDPKK GKR Karawang Dikuatkan dalam Iman</h4>
+            <p>Sebanyak kurang lebih 48 umat mengikuti Persekutuan Doa Pembaruan Karismatik Katolik (PDPKK) Gereja Kristus Raja Karawang pada Jumat, 20 November 2026. Mengangkat tema “Berjalan dalam Terang Menuju ke Rumah Bapa di Surga”, pewartaan dr. Yohanes mengajak umat untuk tetap teguh dalam iman, menjadikan Firman Tuhan sebagai pelita kehidupan, dan terus berjalan bersama Yesus menuju rumah Bapa di surga.</p>
+            <span class="pastoral-baca-link">Baca Selengkapnya</span>
+          </div>
+        </a>
+
+         <a href="kegiatan5.html" class="pastoral-card">
+          <div class="pastoral-card-img">
+            <img src="pelkam.jpeg" alt="Pelatihan Kamera">
+          </div>
+          <div class="pastoral-card-info">
+            <div class="pastoral-meta-row">
+              <span class="pastoral-kategori">Komsos GKR</span>
+              <span class="pastoral-dot-sep">·</span>
+              <span class="pastoral-tanggal">28 Feb 2026</span>
+            </div>
+            <h4>Pelatihan Kamera Komsos GKR Karawang</h4>
+            <p>Tim Komsos Paroki mengadakan pelatihan fotografi dan videografi untuk mendukung peliputan kegiatan gerejawi secara profesional.</p>
             <span class="pastoral-baca-link">Baca Selengkapnya</span>
           </div>
         </a>
@@ -1186,38 +1243,23 @@
           </div>
         </a>
 
-        <a href="kegiatan5.html" class="pastoral-card">
+        <!-- HPS & Pesta Nama 2025 -->
+        <a href="lakegiatan2.html" class="pastoral-card pastoral-card-featured">
           <div class="pastoral-card-img">
-            <img src="pelkam.jpeg" alt="Pelatihan Kamera">
+            <img src="lhps4.jpg" alt="HPS & Pesta Nama">
           </div>
           <div class="pastoral-card-info">
             <div class="pastoral-meta-row">
-              <span class="pastoral-kategori">Komsos GKR</span>
+              <span class="pastoral-kategori">Liturgi &amp; Perayaan</span>
               <span class="pastoral-dot-sep">·</span>
-              <span class="pastoral-tanggal">28 Feb 2026</span>
+              <span class="pastoral-tanggal">23 Nov 2025</span>
             </div>
-            <h4>Pelatihan Kamera Komsos GKR Karawang</h4>
-            <p>Tim Komsos Paroki mengadakan pelatihan fotografi dan videografi untuk mendukung peliputan kegiatan gerejawi secara profesional.</p>
+            <h4>HPS &amp; Pesta Nama Paroki Kristus Raja Karawang</h4>
+            <p>Umat Paroki Kristus Raja merayakan Hari Pangan Sedunia (HPS) dan Pesta Nama dengan penuh sukacita dan iman.</p>
             <span class="pastoral-baca-link">Baca Selengkapnya</span>
           </div>
         </a>
 
-         <a href="artikelpdpkk.html" class="pastoral-card">
-          <div class="pastoral-card-img">
-            <img src="artpdpkk.jpeg" alt="PDPKK GKR ">
-          </div>
-          <div class="pastoral-card-info">
-            <div class="pastoral-meta-row">
-              <span class="pastoral-kategori">Komsos GKR</span>
-              <span class="pastoral-dot-sep">·</span>
-              <span class="pastoral-tanggal">28 Feb 2026</span>
-            </div>
-            <h4>Berjalan dalam Terang Menuju Rumah Bapa di Surga: PDPKK GKR Karawang Dikuatkan dalam Iman</h4>
-            <p>Sebanyak kurang lebih 48 umat mengikuti Persekutuan Doa Pembaruan Karismatik Katolik (PDPKK) Gereja Kristus Raja Karawang pada Jumat, 20 November 2026. Mengangkat tema “Berjalan dalam Terang Menuju ke Rumah Bapa di Surga”, pewartaan dr. Yohanes mengajak umat untuk tetap teguh dalam iman, menjadikan Firman Tuhan sebagai pelita kehidupan, dan terus berjalan bersama Yesus menuju rumah Bapa di surga.</p>
-            <span class="pastoral-baca-link">Baca Selengkapnya</span>
-          </div>
-        </a>
-        
       </div><!-- end pastoral-grid -->
       <div class="pastoral-scroll-hint" id="pastoralScrollHint">
         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1473,7 +1515,7 @@
 
 <!-- Lokasi -->
 <section class="lokasi" id="lokasi">
-  <h2>Lokasi Gereja</h2>
+  <h2>Peta Digital</h2>
   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.6022316222916!2d107.3089935!3d-6.315867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6977cc1849f835%3A0xe6396baee4295cf3!2sGereja%20Katolik%20Paroki%20Kristus%20Raja%2C%20Karawang!5e0!3m2!1sid!2sid!4v1763185216059!5m2!1sid!2sid" loading="lazy"></iframe>
 </section>
 
@@ -2511,50 +2553,79 @@ reveals.forEach(el => revealObs.observe(el));
 </button>
 
 <script>
-/* ── Banner Adven: tandai minggu berjalan & nyalakan lilin ── */
+/* ── Banner Adven: tanggal, tahun liturgi, minggu berjalan & lilin ── */
 (function () {
   var banner = document.getElementById('adven');
-  if (!banner) return;
+  var info = window.__adven;
+  if (!banner || !info || !info.aktif) return;
+
+  var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  var BULAN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  var advent1 = info.advent1;
+  var christmas = info.natal;
+  var year = info.tahun;
+  var dayMs = 86400000;
 
   var today = new Date();
   today.setHours(0, 0, 0, 0);
-  var year = today.getFullYear();
-  var nov30 = new Date(year, 10, 30);
-  var advent1 = new Date(year, 10, 30 - nov30.getDay());
-  var christmas = new Date(year, 11, 25);
-  var dayMs = 86400000;
 
-  var week = Math.floor((today - advent1) / (7 * dayMs)) + 1;
-  if (today < advent1) week = 0;
-  if (today >= christmas) week = 5;
+  /* 1. Judul tahun & tanggal Natal */
+  var kicker = banner.querySelector('.advent-kicker');
+  if (kicker) kicker.textContent = 'Masa Adven ' + year;
 
-  var weeks = banner.querySelectorAll('.advent-week');
-  var candles = banner.querySelectorAll('.adv-candle');
+  var natalEl = banner.querySelector('.advent-natal');
+  if (natalEl) natalEl.textContent = 'Natal · 25 ' + BULAN_PANJANG[11] + ' ' + year;
 
-  weeks.forEach(function (el) {
-    var w = parseInt(el.getAttribute('data-week'), 10);
-    el.classList.toggle('is-current', w === week);
-    el.classList.toggle('is-past', week > w);
+  /* 2. Tahun liturgi — Adven membuka tahun liturgi berikutnya (A/B/C) */
+  var liturgiEl = banner.querySelector('.advent-liturgi');
+  if (liturgiEl) {
+    liturgiEl.textContent = 'Tahun Liturgi ' + ['A', 'B', 'C'][year % 3];
+  }
+
+  /* 3. Tanggal keempat Minggu Adven */
+  var minggu = banner.querySelectorAll('.advent-week');
+  minggu.forEach(function (el, idx) {
+    var w = parseInt(el.getAttribute('data-week'), 10) || (idx + 1);
+    var d = new Date(advent1.getFullYear(), advent1.getMonth(), advent1.getDate() + (w - 1) * 7);
+    var tgl = el.querySelector('.aw-date');
+    if (tgl) tgl.textContent = d.getDate() + ' ' + BULAN[d.getMonth()];
   });
 
-  candles.forEach(function (el) {
+  /* 4. Minggu yang sedang berjalan */
+  var week = Math.floor((today - advent1) / (7 * dayMs)) + 1;
+  if (week < 1) week = 1;
+  if (week > 4) week = 4;
+
+  minggu.forEach(function (el) {
+    var w = parseInt(el.getAttribute('data-week'), 10);
+    var current = (w === week);
+    el.classList.toggle('is-current', current);
+    el.classList.toggle('is-past', week > w);
+    if (current) el.setAttribute('aria-current', 'step');
+    else el.removeAttribute('aria-current');
+  });
+
+  /* 5. Lilin menyala bertahap */
+  banner.querySelectorAll('.adv-candle').forEach(function (el) {
     var w = parseInt(el.getAttribute('data-week'), 10);
     el.classList.toggle('is-lit', week >= w);
   });
 
+  /* 6. Status hitungan hari */
   var status = document.getElementById('adventStatus');
-  if (!status) return;
-
-  var label = ['I', 'II', 'III', 'IV'];
-  var daysToChristmas = Math.round((christmas - today) / dayMs);
-
-  if (week >= 1 && week <= 4) {
-    status.textContent = 'Adven ' + label[week - 1] + ' · ' + daysToChristmas + ' hari menuju Natal';
-  } else if (week === 0) {
-    status.textContent = daysToChristmas + ' hari menuju Natal';
-  } else {
-    status.textContent = 'Selamat Natal ' + christmas.getFullYear();
+  if (status) {
+    var romawi = ['I', 'II', 'III', 'IV'][week - 1];
+    var sisa = Math.round((christmas - today) / dayMs);
+    status.textContent = 'Adven ' + romawi + ' · ' + sisa + ' hari menuju Natal';
   }
+
+  /* 7. Menu & label hero ikut tahun berjalan */
+  var nav = document.querySelector('[data-adven-nav]');
+  if (nav) nav.setAttribute('title', 'Masa Adven ' + year + ' Paroki Kristus Raja Karawang');
+
+  var pill = document.querySelector('.hero-advent-pill');
+  if (pill) pill.textContent = 'Masa Adven ' + year;
 })();
 </script>
 
