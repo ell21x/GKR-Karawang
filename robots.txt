@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Blok halaman yang tidak perlu diindeks
-Disallow: /datadpp.html
+Disallow: /datadpp
 Disallow: /admin/
 Disallow: /*.json$
 
