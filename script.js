@@ -2516,198 +2516,282 @@ function infoSimulasi() {
 })();
 
 /* =========================================
-   BACAAN LITURGI HARIAN — via Claude AI
-   Mengambil bacaan liturgi Katolik Indonesia
-   berdasarkan tanggal hari ini
+   BACAAN LITURGI HARIAN
+   Referensi bacaan Misa diambil dari leksionarium
+   (USCCB) lalu diterjemahkan ke singkatan kitab
+   Bahasa Indonesia. Sumber cadangan: Universalis.
+   Hasil disimpan per tanggal agar tidak fetch ulang.
 ========================================= */
-(function() {
-  const BULAN_ID = ['Januari','Februari','Maret','April','Mei','Juni',
-                    'Juli','Agustus','September','Oktober','November','Desember'];
-  const HARI_ID  = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+(function () {
+  var CACHE_PREFIX = 'gkr_bacaan_v3_';
+  var JINA   = 'https://r.jina.ai/';
+  var ALKITAB = 'https://www.imankatolik.or.id/alkitabq.php?q=';
 
-  async function loadBacaanLiturgi() {
-    const today = new Date();
-    const hari  = HARI_ID[today.getDay()];
-    const tgl   = today.getDate();
-    const bln   = BULAN_ID[today.getMonth()];
-    const thn   = today.getFullYear();
+  // Nama kitab (Inggris) -> singkatan resmi Bahasa Indonesia
+  var KITAB = {
+    'genesis': 'Kej', 'exodus': 'Kel', 'leviticus': 'Im', 'numbers': 'Bil',
+    'deuteronomy': 'Ul', 'joshua': 'Yos', 'judges': 'Hak', 'ruth': 'Rut',
+    '1 samuel': '1Sam', '2 samuel': '2Sam', '1 kings': '1Raj', '2 kings': '2Raj',
+    '1 chronicles': '1Taw', '2 chronicles': '2Taw', 'ezra': 'Ezr', 'nehemiah': 'Neh',
+    'tobit': 'Tob', 'tobias': 'Tob', 'judith': 'Ydt', 'esther': 'Est',
+    '1 maccabees': '1Mak', '2 maccabees': '2Mak', 'job': 'Ayb',
+    'psalm': 'Mzm', 'psalms': 'Mzm', 'proverbs': 'Ams', 'ecclesiastes': 'Pkh',
+    'song of songs': 'Kid', 'song of solomon': 'Kid', 'wisdom': 'Keb',
+    'sirach': 'Sir', 'ecclesiasticus': 'Sir',
+    'isaiah': 'Yes', 'jeremiah': 'Yer', 'lamentations': 'Rat', 'baruch': 'Bar',
+    'ezekiel': 'Yeh', 'daniel': 'Dan', 'hosea': 'Hos', 'joel': 'Yl', 'amos': 'Am',
+    'obadiah': 'Ob', 'jonah': 'Yun', 'micah': 'Mi', 'nahum': 'Nah',
+    'habakkuk': 'Hab', 'zephaniah': 'Zef', 'haggai': 'Hag', 'zechariah': 'Za',
+    'malachi': 'Mal',
+    'matthew': 'Mat', 'mark': 'Mrk', 'luke': 'Luk', 'john': 'Yoh',
+    'acts': 'Kis', 'romans': 'Rm', '1 corinthians': '1Kor', '2 corinthians': '2Kor',
+    'galatians': 'Gal', 'ephesians': 'Ef', 'philippians': 'Flp', 'colossians': 'Kol',
+    '1 thessalonians': '1Tes', '2 thessalonians': '2Tes',
+    '1 timothy': '1Tim', '2 timothy': '2Tim', 'titus': 'Tit', 'philemon': 'Flm',
+    'hebrews': 'Ibr', 'james': 'Yak', '1 peter': '1Ptr', '2 peter': '2Ptr',
+    '1 john': '1Yoh', '2 john': '2Yoh', '3 john': '3Yoh', 'jude': 'Yud',
+    'revelation': 'Why'
+  };
 
-    const listEl = document.getElementById('liturgiBacaanList');
-    const linkEl = document.getElementById('liturgiEkatolikLink');
-    if (!listEl) return;
+  function pad2(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
 
-    // Build URL imankatolik.or.id
-    const blnSingkat = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][today.getMonth()];
-    const imanUrl = `https://www.imankatolik.or.id/kalender/${tgl}${blnSingkat}.html`;
-    if (linkEl) linkEl.href = imanUrl;
+  function kodeTanggal(d) {
+    return pad2(d.getMonth() + 1) + pad2(d.getDate()) + pad2(d.getFullYear() % 100);
+  }
 
-    // Cek cache dulu (localStorage, key per tanggal)
-    const cacheKey = `gkr_bacaan_${thn}_${today.getMonth()}_${tgl}`;
-    const cached = (() => { try { return JSON.parse(localStorage.getItem(cacheKey)); } catch(e) { return null; } })();
-    if (cached) { renderBacaan(listEl, cached); return; }
+  function kunciCache(d) {
+    return CACHE_PREFIX + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
 
-    // --- COBA FETCH DARI IMANKATOLIK VIA CORS PROXY ---
+  function bacaCache(key) {
     try {
-      const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(imanUrl)}`;
-      const res = await fetch(proxyUrl);
-      if (!res.ok) throw new Error('proxy error');
-      const json = await res.json();
-      const html = json.contents || '';
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !data.bacaan || !data.bacaan.length) return null;
+      return data;
+    } catch (e) { return null; }
+  }
 
-      // Parse HTML string untuk ambil data bacaan
-      const parsed = parseImanKatolikHtml(html, hari, tgl, bln, thn);
-      if (parsed) {
-        try { localStorage.setItem(cacheKey, JSON.stringify(parsed)); } catch(e) {}
-        renderBacaan(listEl, parsed);
-        return;
+  function simpanCache(key, data) {
+    try { window.localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+  }
+
+  // fetch dengan batas waktu
+  async function fetchTeks(url, ms) {
+    var opt = { cache: 'no-store' };
+    var ctrl = null, timer = null;
+    if (typeof AbortController === 'function') {
+      ctrl = new AbortController();
+      opt.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, ms);
+    }
+    try {
+      var res = await fetch(url, opt);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var txt = await res.text();
+      return txt;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // Parser 1: USCCB (format markdown lewat r.jina.ai)
+  //   ### Reading 1
+  //   [Isaiah 11:1-10](...)
+  // ---------------------------------------------------------------
+  function kunciBagian(judul) {
+    var t = String(judul).toLowerCase().replace(/[.:]+$/, '').trim();
+    if (/(^|\s)reading\s*(ii|2)$/.test(t)) return 'bacaan2';
+    if (/(^|\s)reading\s*(i|1)$/.test(t)) return 'bacaan1';
+    if (/\breading\b/.test(t)) return null;
+    if (/\bpsalm\b/.test(t)) return 'mazmur';
+    if (/\balleluia\b/.test(t) || /\bverse before\b/.test(t) || /\bacclamation\b/.test(t)) return 'bait';
+    if (/\bgospel\b/.test(t)) return 'injil';
+    return null;
+  }
+
+  function parseUsccb(md) {
+    var lines = String(md || '').split(/\r?\n/);
+    var hasil = {};
+    var aktif = null;
+    for (var i = 0; i < lines.length; i++) {
+      var head = lines[i].match(/^#{2,4}\s+(.+?)\s*$/);
+      if (head) {
+        aktif = kunciBagian(head[1]);
+        continue;
       }
-      throw new Error('parse failed');
+      if (!aktif || hasil[aktif]) continue;
+      var link = lines[i].match(/\[([^\]]+)\]\([^)]*\)/);
+      if (!link) continue;
+      var teks = link[1].trim();
+      if (!/\d+\s*:/.test(teks)) continue; // lewati tautan navigasi
+      hasil[aktif] = teks;
+      aktif = null;
+    }
+    return hasil;
+  }
 
-    } catch(proxyErr) {
-      // --- FALLBACK: Claude AI ---
+  // ---------------------------------------------------------------
+  // Parser 2: Universalis (format tabel markdown)
+  //   | First reading | Isaiah 11:1-10 |
+  // ---------------------------------------------------------------
+  function parseUniversalis(md) {
+    var hasil = {};
+    var re = /^\|\s*([^|\n]+?)\s*\|\s*([^|\n]+?)\s*\|/gm;
+    var m;
+    while ((m = re.exec(String(md || ''))) !== null) {
+      var label = m[1].toLowerCase();
+      var nilai = m[2].trim();
+      if (!/\d+\s*:/.test(nilai)) continue;
+      if (/second reading/.test(label)) hasil.bacaan2 = nilai;
+      else if (/first reading/.test(label)) hasil.bacaan1 = nilai;
+      else if (/psalm/.test(label)) hasil.mazmur = nilai;
+      else if (/gospel/.test(label)) hasil.injil = nilai;
+    }
+    return hasil;
+  }
+
+  // ---------------------------------------------------------------
+  // Ubah sitasi Inggris menjadi gaya Indonesia
+  //   "Isaiah 11:1-10"              -> "Yes 11:1-10"
+  //   "Psalm 72:1-2, 7-8, 17"       -> "Mzm 72:1-2. 7-8. 17"
+  // ---------------------------------------------------------------
+  function keRefIndonesia(teks) {
+    var s = String(teks || '')
+      .replace(/\[[^\]]*\]/g, ' ')
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/\s+(?:or|atau)\s+[\s\S]*$/i, '')
+      .replace(/[\u2013\u2014\u2212]/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!s) return '';
+
+    var bagian = s.split(' ');
+    var mulai = -1, i;
+    for (i = 1; i < bagian.length; i++) {
+      if (/^\d+:/.test(bagian[i])) { mulai = i; break; }
+    }
+    if (mulai < 0) return s;
+
+    var kitab = bagian.slice(0, mulai).join(' ').replace(/\.$/, '').trim();
+    var ayat = bagian.slice(mulai).join(' ')
+      .replace(/,\s*/g, '. ')
+      .replace(/\s*-\s*/g, '-')
+      .replace(/[.;\s]+$/, '')
+      .trim();
+
+    var kunci = kitab.toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+    var singkat = KITAB[kunci] || null;
+    return (singkat || kitab) + ' ' + ayat;
+  }
+
+  // Tautan ke imankatolik: cukup rentang pertama agar pasti terbaca
+  function refUntukLink(ref) {
+    return String(ref || '').split(/\.\s/)[0].replace(/\s+/g, '');
+  }
+
+  function susunBacaan(refs) {
+    var rows = [];
+    if (refs.bacaan1) rows.push({ label: 'Bacaan I',  ref: keRefIndonesia(refs.bacaan1) });
+    if (refs.mazmur)  rows.push({ label: 'Mazmur',    ref: keRefIndonesia(refs.mazmur) });
+    if (refs.bacaan2) rows.push({ label: 'Bacaan II', ref: keRefIndonesia(refs.bacaan2) });
+    if (refs.injil)   rows.push({ label: 'Injil',     ref: keRefIndonesia(refs.injil) });
+    return rows.filter(function (r) { return r.ref && r.ref.length > 4; });
+  }
+
+  function kandidatUsccb(d) {
+    var dasar = 'https://bible.usccb.org/bible/readings/' + kodeTanggal(d);
+    return [
+      dasar + '.cfm',
+      dasar + '-Day.cfm',
+      dasar + '-Vigil.cfm',
+      dasar + '-Night.cfm',
+      dasar + '-Dawn.cfm'
+    ];
+  }
+
+  async function ambilBacaan(d) {
+    var daftar = kandidatUsccb(d);
+    var i, md, hasil;
+
+    for (i = 0; i < daftar.length; i++) {
       try {
-        // Hitung tahun liturgi untuk prompt yang lebih akurat
-        function getPaskahQ(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1);}
-        function getAdven1Q(y){const n=new Date(y,10,30);return new Date(n.getFullYear(),n.getMonth(),n.getDate()-n.getDay());}
-        const thnNow = today.getFullYear();
-        const adven1Q = getAdven1Q(thnNow);
-        const liturgiCycleYear = today >= adven1Q ? thnNow+1 : thnNow;
-        const cycleChar = ['A','B','C'][((liturgiCycleYear-1)%3+3)%3];
-
-        const prompt = `Kamu adalah pakar liturgi Gereja Katolik Ritus Roma. Berikan daftar bacaan Misa Katolik untuk:
-Tanggal: ${hari}, ${tgl} ${bln} ${thn}
-Tahun Liturgi: ${cycleChar}
-Berdasarkan Leksionarium Katolik edisi Bahasa Indonesia (Lectionary, Ordo Lectionum Missae).
-
-Balas HANYA JSON ini (tanpa backtick, tanpa teks lain):
-{"pekan":"nama lengkap hari liturgi ini","bacaan":[{"label":"Bacaan I","ref":"kitab bab:ayat"},{"label":"Mazmur Tanggapan","ref":"Mzm bab:ayat"},{"label":"Injil","ref":"kitab bab:ayat"}],"warna":"warna liturgi"}
-
-Jika Minggu tambahkan Bacaan II sebelum Injil. Warna: Hijau/Ungu/Putih/Merah/Merah Muda. JSON saja.`;
-
-        const aiRes = await fetch('https://api.anthropic.com/v1/messages', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: 'claude-sonnet-4-20250514',
-            max_tokens: 500,
-            messages: [{ role: 'user', content: prompt }]
-          })
-        });
-        if (!aiRes.ok) throw new Error('AI error');
-        const aiData = await aiRes.json();
-        const rawText = (aiData.content || []).map(b => b.text || '').join('').trim();
-        const clean = rawText.replace(/```json|```/g, '').trim();
-        const aiParsed = JSON.parse(clean);
-        try { localStorage.setItem(cacheKey, JSON.stringify(aiParsed)); } catch(e) {}
-        renderBacaan(listEl, aiParsed);
-
-      } catch(aiErr) {
-        listEl.innerHTML = `<div class="liturgi-bacaan-fallback">
-          Tidak dapat memuat bacaan. Klik tombol di bawah.
-        </div>`;
-      }
+        md = await fetchTeks(JINA + daftar[i], 12000);
+        hasil = parseUsccb(md);
+        if (hasil.injil && (hasil.bacaan1 || hasil.mazmur)) return hasil;
+      } catch (e) { /* lanjut kandidat berikutnya */ }
     }
-  }
 
-  // --- PARSER HTML IMANKATOLIK ---
-  function parseImanKatolikHtml(html, hari, tgl, bln, thn) {
     try {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html, 'text/html');
-      const bodyText = doc.body ? doc.body.innerText || doc.body.textContent : '';
+      var urlU = 'https://universalis.com/' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '/mass.htm';
+      md = await fetchTeks(JINA + urlU, 12000);
+      hasil = parseUniversalis(md);
+      if (hasil.injil || hasil.bacaan1) return hasil;
+    } catch (e) { /* gagal juga */ }
 
-      // Cari nama pekan/hari
-      const pekanMatch = bodyText.match(/(Hari\s+(?:Biasa|Raya|Pesta|Peringatan)[^\n\r]{0,80})/i) ||
-                         bodyText.match(/(Minggu\s+[^\n\r]{0,60})/i) ||
-                         bodyText.match(/(Prapaskah[^\n\r]{0,60})/i);
-      const pekan = pekanMatch ? pekanMatch[1].trim().slice(0,80) : `${hari}, ${tgl} ${bln} ${thn}`;
+    return null;
+  }
 
-      // Cari warna liturgi
-      const warnaMatch = bodyText.match(/Warna\s*[Ll]iturgi[:\s]*([A-Za-z\s]+)/i) ||
-                         bodyText.match(/warna\s*:\s*([A-Za-z]+)/i);
-      let warna = 'Hijau';
-      if (warnaMatch) {
-        const w = warnaMatch[1].trim().toLowerCase();
-        if (w.includes('ungu') || w.includes('violet'))  warna = 'Ungu';
-        else if (w.includes('merah muda') || w.includes('pink') || w.includes('rose')) warna = 'Merah Muda';
-        else if (w.includes('merah') || w.includes('red'))  warna = 'Merah';
-        else if (w.includes('putih') || w.includes('white')) warna = 'Putih';
-        else if (w.includes('hijau') || w.includes('green')) warna = 'Hijau';
-      }
+  function renderBacaan(listEl, data, linkEl) {
+    var bacaan = (data.bacaan || []).filter(function (b) { return b && b.ref; });
+    if (!bacaan.length) return false;
 
-      // Cari referensi bacaan — pola umum kitab + pasal:ayat
-      const refRegex = /\b((?:[1-3]\s*)?[A-ZÄÖÜ][a-zA-ZäöüÄÖÜ]+\.?\s*\d+:\d+[\d\-,;.]*)/g;
-      const allRefs = [...bodyText.matchAll(refRegex)].map(m => m[1].trim()).filter(r => r.length > 3);
-      const uniqueRefs = [...new Set(allRefs)].slice(0, 5);
+    var html = '';
+    var injil = null;
+    for (var i = 0; i < bacaan.length; i++) {
+      var b = bacaan[i];
+      if (b.label === 'Injil') injil = b;
+      html += '<a class="liturgi-bacaan-item" href="' + ALKITAB + encodeURIComponent(refUntukLink(b.ref)) + '"'
+            + ' target="_blank" rel="noopener noreferrer" title="Buka teks Kitab Suci">'
+            + '<span class="liturgi-bacaan-lbl">' + b.label + '</span>'
+            + '<span class="liturgi-bacaan-ref">' + b.ref + '</span>'
+            + '</a>';
+    }
+    listEl.innerHTML = html;
 
-      // Bentuk label-label bacaan
-      const bacaan = [];
-      const labelPairs = [
-        ['Bacaan I', 0], ['Mazmur', 1], ['Bacaan II', 2], ['Injil', -1]
-      ];
+    if (linkEl && injil) {
+      linkEl.href = ALKITAB + encodeURIComponent(refUntukLink(injil.ref));
+    }
+    return true;
+  }
 
-      if (uniqueRefs.length >= 2) {
-        bacaan.push({ label: 'Bacaan I', ref: uniqueRefs[0] });
-        if (uniqueRefs.length >= 3) {
-          bacaan.push({ label: 'Mazmur', ref: uniqueRefs[1] });
-          if (uniqueRefs.length >= 4 && hari === 'Minggu') {
-            bacaan.push({ label: 'Bacaan II', ref: uniqueRefs[2] });
-            bacaan.push({ label: 'Injil', ref: uniqueRefs[uniqueRefs.length - 1] });
-          } else {
-            bacaan.push({ label: 'Injil', ref: uniqueRefs[uniqueRefs.length - 1] });
-          }
-        } else {
-          bacaan.push({ label: 'Injil', ref: uniqueRefs[1] });
-        }
-      }
+  function tampilkanGagal(listEl, d) {
+    var url = 'https://bible.usccb.org/bible/readings/' + kodeTanggal(d) + '.cfm';
+    listEl.innerHTML = '<div class="liturgi-bacaan-fallback">'
+      + 'Referensi bacaan belum dapat dimuat. '
+      + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">Buka bacaan hari ini</a>.'
+      + '</div>';
+  }
 
-      // Juga coba cari langsung pola "Bacaan I/Injil"
-      const bacaanIMatch = bodyText.match(/Bacaan\s+I[:\s]+([^\n\r]{4,50})/i);
-      const injilMatch   = bodyText.match(/Injil[:\s]+([^\n\r]{4,50})/i);
-      const mazmurMatch  = bodyText.match(/Mzm\.?\s*\d+[:\d\-,;.]+/i);
+  async function muatBacaan() {
+    var listEl = document.getElementById('liturgiBacaanList');
+    if (!listEl) return;
+    var linkEl = document.getElementById('liturgiEkatolikLink');
+    var today = new Date();
+    var key = kunciCache(today);
 
-      if (bacaanIMatch || injilMatch) {
-        const result = [];
-        if (bacaanIMatch) result.push({ label: 'Bacaan I', ref: bacaanIMatch[1].trim().slice(0,50) });
-        if (mazmurMatch) result.push({ label: 'Mazmur', ref: mazmurMatch[0].trim().slice(0,40) });
-        if (injilMatch)  result.push({ label: 'Injil', ref: injilMatch[1].trim().slice(0,50) });
-        if (result.length >= 2) return { pekan, bacaan: result, warna };
-      }
+    var cached = bacaCache(key);
+    if (cached && renderBacaan(listEl, cached, linkEl)) return;
 
-      if (bacaan.length >= 2) return { pekan, bacaan, warna };
-      return null;
-    } catch(e) {
-      return null;
+    try {
+      var refs = await ambilBacaan(today);
+      var rows = refs ? susunBacaan(refs) : [];
+      if (!rows.length) { tampilkanGagal(listEl, today); return; }
+      var data = { bacaan: rows };
+      simpanCache(key, data);
+      renderBacaan(listEl, data, linkEl);
+    } catch (e) {
+      tampilkanGagal(listEl, today);
     }
   }
 
-  function renderBacaan(listEl, data) {
-    const warnaMap = {
-      'Hijau':'#2d7a3a', 'Ungu':'#6a0dad', 'Putih':'#888',
-      'Merah':'#c0392b', 'Merah Muda':'#e91e8c'
-    };
-    const warnaHex = warnaMap[data.warna] || '#888';
-    const bacaanHtml = (data.bacaan || []).map(b =>
-      `<div class="liturgi-bacaan-item">
-        <span class="liturgi-bacaan-lbl">${b.label}</span>
-        <span class="liturgi-bacaan-ref">${b.ref}</span>
-      </div>`
-    ).join('');
-
-    listEl.innerHTML = `
-      <div class="liturgi-bacaan-pekan" style="border-left-color:${warnaHex}">
-        <span class="liturgi-bacaan-warna-dot" style="background:${warnaHex}"></span>
-        ${data.pekan || ''}
-      </div>
-      ${bacaanHtml}
-    `;
-  }
-
-  // Jalankan setelah DOM siap
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadBacaanLiturgi);
+    document.addEventListener('DOMContentLoaded', muatBacaan);
   } else {
-    loadBacaanLiturgi();
+    muatBacaan();
   }
 })();
-m

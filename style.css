@@ -6476,68 +6476,62 @@ section.lokasi h2,
 }
 
 /* ══════════════════════════════════════════
-   LITURGI BACAAN — Enhanced styles
+   LITURGI BACAAN — daftar referensi bacaan
+   (label kiri, referensi kanan, garis rambut)
 ══════════════════════════════════════════ */
-.liturgi-bacaan-ref {
-  color:   #1a0800 !important;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 12.5px;
-  font-family: 'Poppins', sans-serif;
-  transition: color 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-}
-.liturgi-bacaan-ref:hover { color: #c8791e !important; }
-.liturgi-bacaan-ext {
-  font-size: 10px;
-  opacity: 0.5;
-  margin-left: 2px;
-}
-.liturgi-bacaan-item {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 2px !important;
-  padding: 8px 0 !important;
-  border-bottom: 1px solid rgba(212,100,10,0.07) !important;
-}
-.liturgi-bacaan-item:last-child { border-bottom: none !important; }
-.liturgi-bacaan-jenis {
-  font-size: 9.5px !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.8px !important;
-  color: #c8791e !important;
-  font-family: 'Poppins', sans-serif !important;
-}
-.liturgi-bacaan-more {
-  display: block;
-  margin-top: 12px;
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #c8791e;
-  text-decoration: none;
-  font-family: 'Poppins', sans-serif;
-  padding: 8px 0 2px;
-  border-top: 1px solid rgba(212,100,10,0.1);
-  transition: color 0.2s;
-}
-.liturgi-bacaan-more:hover { color: #a5620f; }
 .liturgi-bacaan-wrap {
-  margin-top: 14px !important;
-  background: rgba(255,243,232,0.6) !important;
-  padding: 10px 12px !important;
+  margin-top: 16px !important;
+  padding: 13px 0 0 !important;
+  background: transparent !important;
+  border-top: 1px solid rgba(212,100,10,0.14) !important;
 }
 .liturgi-bacaan-label {
-  font-size: 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 9.5px !important;
   font-weight: 700 !important;
-  color: #7b3f00;
+  letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.6px !important;
-  margin-bottom: 6px !important;
-  font-family: 'Poppins', sans-serif !important;
+  color: #b06a15 !important;
+  margin-bottom: 4px !important;
 }
+.liturgi-bacaan-item {
+  display: grid !important;
+  grid-template-columns: 64px minmax(0, 1fr) !important;
+  align-items: baseline !important;
+  gap: 10px !important;
+  padding: 7px 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(212,100,10,0.09) !important;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  cursor: pointer;
+}
+.liturgi-bacaan-item:last-child { border-bottom: 0 !important; }
+.liturgi-bacaan-lbl {
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 8.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #b06a15 !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+}
+.liturgi-bacaan-ref {
+  display: block !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #3a1800 !important;
+  line-height: 1.45 !important;
+  transition: color 0.15s;
+}
+.liturgi-bacaan-item:hover .liturgi-bacaan-ref { color: #a5620f !important; }
 
 /* ══════════════════════════════════════════
    ARTIKEL CARD MOBILE — More polished
@@ -7354,6 +7348,12 @@ body.editor-active .fab-keluar-editor {
   color: #3a1800;
   font-weight: 500;
   line-height: 1.4;
+}
+
+.liturgi-bacaan-fallback a {
+  color: #a5620f;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .liturgi-bacaan-loading {
