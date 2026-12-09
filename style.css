@@ -7752,3 +7752,124 @@ body.editor-active .fab-keluar-editor {
   min-height: 160px;
   resize: vertical;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   PENYEMPURNAAN PANEL EDITOR (artikel & kegiatan)
+   - panel tampil di atas navbar
+   - langkah 1 dari 2 + petunjuk singkat
+   - layout responsif (HP satu kolom)
+   ══════════════════════════════════════════════════════════════ */
+.ep-overlay { z-index: 10050 !important; }
+.editor-modal-overlay { z-index: 10060 !important; }
+.ep-detail-overlay { z-index: 10070 !important; }
+
+.ep-header { padding: 18px 26px !important; align-items: flex-start !important; }
+.ep-header-left { align-items: flex-start !important; }
+.ep-header-title { display: flex; flex-direction: column; gap: 6px; }
+.ep-header h2 { font-size: 22px !important; line-height: 1.2; }
+.ep-header-sub {
+  font-family: 'DM Sans', sans-serif; font-size: 12.5px;
+  color: #9d8672; line-height: 1.5; margin: 0;
+}
+.ep-badge { align-self: flex-start; }
+
+/* Indikator langkah */
+.ep-steps {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 26px; background: #fffdf9;
+  border-bottom: 1.5px solid #f2e8da; flex-shrink: 0;
+}
+.ep-step {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 12px;
+  font-weight: 700; color: #b9a48c; white-space: nowrap;
+}
+.ep-step-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #f0e8dc; color: #b9a48c; font-size: 11px; font-weight: 800;
+}
+.ep-step.is-active { color: #6b3410; }
+.ep-step.is-active .ep-step-num { background: #6b3410; color: #fff; }
+.ep-step-line { flex: 1; height: 2px; border-radius: 2px; background: #eee2d2; }
+
+/* Petunjuk di bawah isian */
+.ep-help {
+  font-family: 'DM Sans', sans-serif; font-size: 11.5px;
+  color: #a8927e; line-height: 1.55; margin-top: 5px;
+}
+.ep-field label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ep-counter {
+  font-weight: 600; color: #bda78f; font-size: 10.5px;
+  letter-spacing: 0; text-transform: none;
+}
+.ep-field input::placeholder,
+.ep-field textarea::placeholder { color: #cbb9a6; }
+
+/* Foto sampul — satu kotak penuh */
+.ep-foto-slots.ep-single { grid-template-columns: 1fr; grid-template-rows: auto; }
+.ep-foto-slots.ep-single .ep-foto-slot { grid-row: auto; min-height: 148px; }
+.ep-slot-empty small { font-size: 11px; }
+
+/* Checklist sebelum lanjut */
+.ep-tips {
+  margin-top: 18px; background: #fff;
+  border: 1.5px solid #f0e8dc; border-radius: 14px; padding: 14px 16px;
+}
+.ep-tips-title {
+  font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 800;
+  letter-spacing: 1.6px; text-transform: uppercase; color: #b07040;
+  margin-bottom: 10px;
+}
+.ep-tip {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 12px;
+  color: #9a8270; line-height: 1.5; margin-top: 7px;
+}
+.ep-tip:first-of-type { margin-top: 0; }
+.ep-tip-dot {
+  width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #f2eadf; color: #bda78f; font-size: 10px; font-weight: 800;
+  margin-top: 1px;
+}
+.ep-tip.done { color: #2c7a45; }
+.ep-tip.done .ep-tip-dot { background: #e4f6ea; color: #2c7a45; }
+
+/* Footer panel */
+.ep-footer { padding: 14px 26px !important; }
+.ep-footer-note {
+  margin-right: auto; font-family: 'DM Sans', sans-serif;
+  font-size: 11.5px; color: #a8927e; line-height: 1.5;
+}
+.ep-btn-next {
+  background: linear-gradient(135deg, #6b3410, #c8791e) !important;
+  box-shadow: 0 4px 16px rgba(160,82,26,0.35) !important;
+}
+.ep-btn-secondary, .ep-btn-primary { white-space: nowrap; }
+
+/* Panel di layar sedang & HP */
+@media (max-width: 980px) {
+  .ep-container { max-width: 680px !important; }
+  .ep-body { grid-template-columns: 1fr !important; overflow-y: auto !important; }
+  .ep-form-col { border-right: none !important; overflow: visible !important; }
+  .ep-preview-col { display: none !important; }
+}
+@media (max-width: 600px) {
+  .ep-overlay { padding: 0 !important; align-items: flex-end !important; }
+  .ep-container { max-height: 96vh !important; border-radius: 20px 20px 0 0 !important; }
+  .ep-header { padding: 14px 16px !important; }
+  .ep-header h2 { font-size: 18px !important; }
+  .ep-header-sub { font-size: 11.5px; }
+  .ep-close { width: 32px; height: 32px; }
+  .ep-steps { padding: 10px 16px; }
+  .ep-form-col { padding: 16px !important; }
+  .ep-footer {
+    padding: 12px 16px !important; gap: 8px !important;
+    flex-wrap: wrap; justify-content: stretch !important;
+  }
+  .ep-footer-note { display: none; }
+  .ep-footer .ep-btn-secondary,
+  .ep-footer .ep-btn-primary { flex: 1 1 45%; justify-content: center; }
+}
+

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Perjalanan Gereja Katolik Kristus Raja Karawang sejak 1962, dari Kapel St. Mikael Telukjambe hingga tumbuh menjadi paroki yang hidup dan berkembang.">
   <link rel="canonical" href="https://parokikristusrajakarawang.org/aboutereja11">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://parokikristusrajakarawang.org/" },
+      { "@type": "ListItem", "position": 2, "name": "Profil Gereja", "item": "https://parokikristusrajakarawang.org/#tentang" },
+      { "@type": "ListItem", "position": 3, "name": "Sejarah Gereja", "item": "https://parokikristusrajakarawang.org/aboutereja11" }
+    ]
+  }
+  </script>
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://parokikristusrajakarawang.org/aboutereja11">
   <meta property="og:title" content="Sejarah Gereja Katolik Kristus Raja Karawang">
@@ -197,7 +208,7 @@ blockquote{
 </head>
 
 <body>
-<button class="back-full" onclick="history.back()" aria-label="Kembali">
+<button class="back-full" onclick="kembali()" aria-label="Kembali">
   <svg viewBox="0 0 24 24">
     <path d="M15 18l-6-6 6-6"/>
   </svg>
@@ -283,5 +294,22 @@ yang menggantikan Pastor Corstjens. Pastor Hardjo melakukan banyak penataan dan 
 
 </div>
 
+<script>
+/* ── Tombol kembali ──
+   Saat artikel dibuka langsung dari WhatsApp/aplikasi lain (tanpa riwayat
+   halaman), history.back() tidak melakukan apa-apa. Kalau 400 ms setelah
+   ditekan halaman masih di tempat yang sama, buka beranda situs. */
+function kembali() {
+  var asal = location.href;
+  var pergi = false;
+  window.addEventListener('pagehide', function () { pergi = true; }, { once: true });
+  try { history.back(); } catch (e) {}
+  setTimeout(function () {
+    if (!pergi && !document.hidden && location.href === asal) {
+      location.href = 'index.html';
+    }
+  }, 400);
+}
+</script>
 </body>
 </html>

@@ -333,6 +333,43 @@
       content:attr(data-ph);
       color:#ccc; pointer-events:none;
     }
+
+    /* ═══ STATUS SIMPAN & ALAT TAMBAHAN ═══ */
+    .ebar-state {
+      font-size:10.5px; font-weight:700; color:#7bd88f;
+      background:rgba(123,216,143,.08); border:1px solid rgba(123,216,143,.18);
+      padding:2px 9px; border-radius:20px; white-space:nowrap;
+    }
+    .ebar-state.dirty { color:#f5b870; background:rgba(245,184,112,.1); border-color:rgba(245,184,112,.22); }
+    .ebar-hint { font-size:11px; color:rgba(255,255,255,.35); white-space:nowrap; }
+    .f-extra { display:none; align-items:center; gap:1px; }
+    .f-extra.open { display:flex; }
+    .f-btn.more { color:#f0c97a; border:1px solid rgba(240,201,122,.25); padding:3px 9px; }
+    .f-btn.more:hover { background:rgba(240,201,122,.12); }
+
+    /* Toolbar fixed — beri ruang agar judul & kategori tidak tertutup */
+    body.editor-active .art-wrap { padding-top:104px; }
+    body.editor-active .btn-back { top:100px; }
+
+    @media (max-width:760px) {
+      .ebar-hint { display:none; }
+      .ebar-r1 { padding:8px 10px; gap:6px; }
+    }
+    @media (max-width:560px) {
+      .ebar-logo, .ebar-dot { display:none; }
+      .ebar-r1 { padding:8px; gap:5px; }
+      .ebar-title { font-size:10px; padding:2px 8px; }
+      .ebar-btn { padding:6px 9px; font-size:11px; }
+      body.editor-active .art-judul { overflow-wrap:anywhere; }
+    }
+    @media (max-width:420px) {
+      .ebar-title { display:none; }
+    }
+    @media (max-width:520px) {
+      .ebar-state { display:none; }
+      .ebar-btn { padding:6px 10px; font-size:11px; }
+      body.editor-active .art-wrap { padding-top:96px; }
+    }
   </style>
 </head>
 <body>
@@ -348,15 +385,17 @@
   <div class="ebar-r1">
     <span class="ebar-logo">GKR</span>
     <span class="ebar-dot"></span>
-    <span class="ebar-title">✏️ Mode Edit</span>
+    <span class="ebar-title">Editor Artikel</span>
+    <span id="saveState" class="ebar-state">Tersimpan</span>
+    <span class="ebar-hint">Klik teks untuk mengedit</span>
     <div class="ebar-sp"></div>
     <button class="ebar-btn exit" onclick="doExit()">
-      <svg viewBox="0 0 24 24" width="12" height="12"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      <svg viewBox="0 0 24 24" width="12" height="12"><path d="M20 6L9 17l-5-5"/></svg>
       Selesai
     </button>
     <button class="ebar-btn save" onclick="doSave()">
-      <svg viewBox="0 0 24 24" width="12" height="12"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      Upload &amp; Tampilkan
+      <svg viewBox="0 0 24 24" width="12" height="12"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      Simpan Artikel
     </button>
   </div>
 
@@ -376,7 +415,6 @@
     <button class="f-btn" id="fB" onmousedown="fmtMD(event,'bold')" title="Bold · Ctrl+B"><b>B</b></button>
     <button class="f-btn" id="fI" onmousedown="fmtMD(event,'italic')" title="Italic · Ctrl+I"><i>I</i></button>
     <button class="f-btn" id="fU" onmousedown="fmtMD(event,'underline')" title="Underline · Ctrl+U" style="text-decoration:underline">U</button>
-    <button class="f-btn" id="fS" onmousedown="fmtMD(event,'strikeThrough')" title="Strikethrough"><s>S</s></button>
 
     <div class="f-sep"></div>
 
@@ -406,21 +444,6 @@
 
     <div class="f-sep"></div>
 
-    <!-- Indentation -->
-    <button class="f-btn" onmousedown="fmtMD(event,'outdent')" title="Kurangi indent">
-      <svg viewBox="0 0 18 18" width="14" height="14"><polyline points="7 5 2 9 7 13"/><line x1="7" y1="9" x2="16" y2="9"/><line x1="10" y1="5" x2="16" y2="5"/><line x1="10" y1="13" x2="16" y2="13"/></svg>
-    </button>
-    <button class="f-btn" onmousedown="fmtMD(event,'indent')" title="Tambah indent">
-      <svg viewBox="0 0 18 18" width="14" height="14"><polyline points="2 5 7 9 2 13"/><line x1="7" y1="9" x2="16" y2="9"/><line x1="7" y1="5" x2="16" y2="5"/><line x1="7" y1="13" x2="16" y2="13"/></svg>
-    </button>
-
-    <div class="f-sep"></div>
-
-    <!-- Garis pemisah -->
-    <button class="f-btn" onmousedown="insertHRmd(event)" title="Garis pemisah">― HR</button>
-
-    <div class="f-sep"></div>
-
     <!-- INSERT FOTO — tombol utama -->
     <button class="f-btn foto" onmousedown="saveSel()" onclick="pickFoto()" title="Sisipkan foto di posisi kursor">
       <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="16" height="12" rx="2"/><circle cx="9" cy="9" r="2.5"/><path d="M6 3V2h6v1"/></svg>
@@ -436,6 +459,23 @@
     <button class="f-btn" onmousedown="fmtMD(event,'redo')" title="Redo · Ctrl+Y">
       <svg viewBox="0 0 18 18" width="14" height="14"><polyline points="17 3 17 8 12 8"/><path d="M15 13A7 7 0 1 1 13.5 6.5L17 8"/></svg>
     </button>
+
+    <div class="f-sep"></div>
+
+    <!-- Alat tambahan — disembunyikan agar toolbar tetap ringkas -->
+    <button class="f-btn more" onclick="toggleAlatLain(event)" title="Alat lainnya: coret, indentasi, garis pemisah">⋯</button>
+    <div class="f-extra" id="fExtra">
+      <button class="f-btn" id="fS" onmousedown="fmtMD(event,'strikeThrough')" title="Teks coret"><s>S</s></button>
+      <div class="f-sep"></div>
+      <button class="f-btn" onmousedown="fmtMD(event,'outdent')" title="Kurangi indentasi">
+        <svg viewBox="0 0 18 18" width="14" height="14"><polyline points="7 5 2 9 7 13"/><line x1="7" y1="9" x2="16" y2="9"/><line x1="10" y1="5" x2="16" y2="5"/><line x1="10" y1="13" x2="16" y2="13"/></svg>
+      </button>
+      <button class="f-btn" onmousedown="fmtMD(event,'indent')" title="Tambah indentasi">
+        <svg viewBox="0 0 18 18" width="14" height="14"><polyline points="2 5 7 9 2 13"/><line x1="7" y1="9" x2="16" y2="9"/><line x1="7" y1="5" x2="16" y2="5"/><line x1="7" y1="13" x2="16" y2="13"/></svg>
+      </button>
+      <div class="f-sep"></div>
+      <button class="f-btn" onmousedown="insertHRmd(event)" title="Garis pemisah">Garis</button>
+    </div>
   </div>
 </div>
 
@@ -649,6 +689,8 @@ function activateEdit() {
 
   // Keyboard: arrow past figure
   canvas.addEventListener('keydown', onCanvasKeyDown);
+
+  markSaved();
 }
 
 /* ═══ FMT BAR STATE ═══ */
@@ -930,6 +972,7 @@ function figDel(btn) {
   } else {
     placeCursorAt(after, true);
   }
+  markDirty();
 }
 
 /* ═══ INSERT FOTO DI KURSOR ═══ */
@@ -1019,6 +1062,7 @@ function insertFig(fig, canvas) {
     addFigClickBelow(fig);
     placeCursorAt(pAfter, true);
   }
+  markDirty();
 }
 
 /* Tambahkan zona klik di bawah foto */
@@ -1079,6 +1123,7 @@ function delMain() {
   mainFoto=null;
   const hero=document.getElementById('artHero'),empty=document.getElementById('fEmptyHero'),img=document.getElementById('fotoUtamaImg');
   if(hero) hero.style.display='none'; if(img) img.src=''; if(empty) empty.style.display='flex';
+  markDirty();
 }
 
 /* ═══ SAVE & PUBLISH ═══ */
@@ -1107,7 +1152,8 @@ function doSave() {
   const pubHTML=makePubHTML({judul,penulis,lead,kat,tgl,cvHTML,fUtama});
   const ok=savePage(pageFile,pubHTML);
   syncKonten(judul,lead,penulis);
-  toast(ok?'✅ Dipublish! Langsung bisa diakses umum.':'⚠️ Tersimpan (foto mungkin terpotong)', !ok);
+  markSaved();
+  toast(ok?'✓ Artikel tersimpan.':'⚠️ Tersimpan, tetapi beberapa foto mungkin terpotong.', !ok);
 }
 
 function doExit() {
@@ -1219,6 +1265,37 @@ function toast(msg,isErr=false) {
   setTimeout(()=>t.classList.remove('show'),4000);
 }
 function showErr() { document.getElementById('viewer-loading').style.display='none'; document.getElementById('viewer-error').style.display='flex'; }
+
+/* ═══ STATUS SIMPAN & ALAT TAMBAHAN ═══ */
+var _editorDirty = false;
+
+function markDirty() {
+  _editorDirty = true;
+  const s = document.getElementById('saveState');
+  if (s) { s.textContent = '● Belum disimpan'; s.classList.add('dirty'); }
+}
+
+function markSaved() {
+  _editorDirty = false;
+  const s = document.getElementById('saveState');
+  if (s) { s.textContent = '✓ Tersimpan'; s.classList.remove('dirty'); }
+}
+
+function toggleAlatLain(e) {
+  if (e) e.preventDefault();
+  const el = document.getElementById('fExtra');
+  if (el) el.classList.toggle('open');
+}
+
+/* Mengetik di mana pun dalam mode editor menandai perubahan */
+document.addEventListener('input', () => {
+  if (document.body.classList.contains('editor-active')) markDirty();
+});
+
+/* Peringatan bila menutup tab dengan perubahan belum disimpan */
+window.addEventListener('beforeunload', (e) => {
+  if (_editorDirty) { e.preventDefault(); e.returnValue = ''; }
+});
 </script>
 </body>
 </html>

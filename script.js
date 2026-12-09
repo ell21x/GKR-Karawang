@@ -627,10 +627,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function updateArtLiveCard() {
-  const judul = document.getElementById('artJudul') ? document.getElementById('artJudul').value || 'Judul artikel' : 'Judul artikel';
-  const kat   = document.getElementById('artKategori') ? document.getElementById('artKategori').value || 'Kategori' : 'Kategori';
-  const ring  = document.getElementById('artRingkasan') ? document.getElementById('artRingkasan').value || 'Ringkasan...' : 'Ringkasan...';
-  const tgl   = document.getElementById('artTanggal') ? document.getElementById('artTanggal').value : '';
+  const jEl = document.getElementById('artJudul');
+  const rEl = document.getElementById('artRingkasan');
+  const kEl = document.getElementById('artKategori');
+  const tEl = document.getElementById('artTanggal');
+
+  const judulRaw = jEl ? jEl.value.trim() : '';
+  const ringRaw  = rEl ? rEl.value.trim() : '';
+
+  const judul = judulRaw || 'Judul artikel';
+  const kat   = (kEl ? kEl.value : '') || 'Kategori';
+  const ring  = ringRaw || 'Ringkasan...';
+  const tgl   = tEl ? tEl.value : '';
   const tglFmt = tgl ? new Date(tgl).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : 'Tanggal';
 
   const lKat  = document.getElementById('artLiveKat');   if (lKat)  lKat.textContent  = kat;
@@ -643,13 +651,29 @@ function updateArtLiveCard() {
   if (imgEl) imgEl.innerHTML = foto
     ? `<img src="${foto}" alt="">`
     : `<div class="ep-live-placeholder">🖼️</div>`;
+
+  // Penghitung ringkasan + checklist kesiapan
+  const cnt = document.getElementById('artRingkasanCount');
+  if (cnt) cnt.textContent = (rEl ? rEl.value.length : 0) + '/200';
+  const tip = (id, ok) => { const el = document.getElementById(id); if (el) el.classList.toggle('done', !!ok); };
+  tip('artTipJudul', judulRaw.length >= 3);
+  tip('artTipRingkasan', ringRaw.length >= 20);
+  tip('artTipFoto', !!foto);
 }
 
 function updatePasLiveCard() {
-  const judul = document.getElementById('pasJudul').value || 'Judul kegiatan';
-  const kat   = document.getElementById('pasKategori').value || 'Kategori';
-  const desc  = document.getElementById('pasDesc').value || 'Deskripsi...';
-  const tgl   = document.getElementById('pasTanggal').value;
+  const jEl = document.getElementById('pasJudul');
+  const dEl = document.getElementById('pasDesc');
+  const kEl = document.getElementById('pasKategori');
+  const tEl = document.getElementById('pasTanggal');
+
+  const judulRaw = jEl ? jEl.value.trim() : '';
+  const descRaw  = dEl ? dEl.value.trim() : '';
+
+  const judul = judulRaw || 'Judul kegiatan';
+  const kat   = (kEl ? kEl.value : '') || 'Kategori';
+  const desc  = descRaw || 'Deskripsi...';
+  const tgl   = tEl ? tEl.value : '';
   const tglFmt = tgl ? new Date(tgl).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) : 'Tanggal';
 
   document.getElementById('pasLiveKat').textContent   = kat;
@@ -662,6 +686,14 @@ function updatePasLiveCard() {
   imgEl.innerHTML = foto
     ? `<img src="${foto}" alt="">`
     : `<div class="ep-live-placeholder">🖼️</div>`;
+
+  // Penghitung deskripsi + checklist kesiapan
+  const cnt = document.getElementById('pasDescCount');
+  if (cnt) cnt.textContent = (dEl ? dEl.value.length : 0) + '/260';
+  const tip = (id, ok) => { const el = document.getElementById(id); if (el) el.classList.toggle('done', !!ok); };
+  tip('pasTipJudul', judulRaw.length >= 3);
+  tip('pasTipDesc', descRaw.length >= 20);
+  tip('pasTipFoto', !!foto);
 }
 
 /* ─── SLOT FOTO ──────────────────────────── */
@@ -682,7 +714,7 @@ function renderFotoSlot(slot, type, src) {
       <img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
       <button class="ep-slot-remove" onclick="hapusFotoSlot(${slot},'${type}',event)">✕</button>`;
   } else {
-    const labels = ['Foto Utama','Foto 2','Foto 3','Foto 4'];
+    const labels = ['Foto Sampul','Foto 2','Foto 3','Foto 4'];
     el.innerHTML = `<div class="ep-slot-empty"><span>+</span><small>${labels[slot]}</small></div>`;
   }
 }
@@ -701,6 +733,7 @@ function hapusFotoSlot(slot, type, e) {
 function updateFotoPreview(type) {
   const fotos = type === 'art' ? artFotos : pasFotos;
   const grid  = document.getElementById(type === 'art' ? 'artFotoPreviewGrid' : 'pasFotoPreviewGrid');
+  if (!grid) return;
   const filled = fotos.filter(Boolean);
   if (!filled.length) {
     grid.innerHTML = '<div class="ep-fp-empty">Belum ada foto dipilih</div>';
@@ -1695,7 +1728,8 @@ function pasNext() {
   editorTutup('pastoral');
   const editUrl = pageUrl(data.pageFile) + '&mode=edit';
   const editorWin = window.open(editUrl, '_blank');
-  if (editorWin) setTimeout(() => { try { editorWin._pageFile = data.pageFile; } catch(e){} }, 600);
+  if (!editorWin) { location.href = editUrl; return; }
+  setTimeout(() => { try { editorWin._pageFile = data.pageFile; } catch(e){} }, 600);
   document.querySelector('#kegiatan').scrollIntoView({ behavior: 'smooth' });
 }
 
@@ -1739,7 +1773,8 @@ function artNext() {
   editorTutup('artikel');
   const editUrl = pageUrl(data.pageFile) + '&mode=edit';
   const editorWin = window.open(editUrl, '_blank');
-  if (editorWin) setTimeout(() => { try { editorWin._pageFile = data.pageFile; } catch(e){} }, 600);
+  if (!editorWin) { location.href = editUrl; return; }
+  setTimeout(() => { try { editorWin._pageFile = data.pageFile; } catch(e){} }, 600);
   document.querySelector('#artikel').scrollIntoView({ behavior: 'smooth' });
 }
 

@@ -6,6 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Umat Paroki Kristus Raja Karawang merayakan Pesta Nama Paroki ke-63 yang dirangkaikan dengan Hari Pangan Sedunia (HPS) pada 23 November 2025 dengan penuh syukur dan sukacita.">
   <link rel="canonical" href="https://parokikristusrajakarawang.org/lakegiatan2">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://parokikristusrajakarawang.org/" },
+      { "@type": "ListItem", "position": 2, "name": "Kegiatan Pastoral", "item": "https://parokikristusrajakarawang.org/#kegiatan" },
+      { "@type": "ListItem", "position": 3, "name": "Pesta Nama Paroki ke-63", "item": "https://parokikristusrajakarawang.org/lakegiatan2" }
+    ]
+  }
+  </script>
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://parokikristusrajakarawang.org/lakegiatan2">
   <meta property="og:title" content="Pesta Nama Paroki Kristus Raja ke-63 &amp; Hari Pangan Sedunia">
@@ -184,7 +195,7 @@ p{
   </style>
 </head>
 <body>
-<button class="back-full" onclick="history.back()" aria-label="Kembali">
+<button class="back-full" onclick="kembali()" aria-label="Kembali">
   <svg viewBox="0 0 24 24">
     <path d="M15 18l-6-6 6-6"/>
   </svg>
@@ -259,6 +270,23 @@ p{
 
   </div>
 
+<script>
+/* ── Tombol kembali ──
+   Saat artikel dibuka langsung dari WhatsApp/aplikasi lain (tanpa riwayat
+   halaman), history.back() tidak melakukan apa-apa. Kalau 400 ms setelah
+   ditekan halaman masih di tempat yang sama, buka beranda situs. */
+function kembali() {
+  var asal = location.href;
+  var pergi = false;
+  window.addEventListener('pagehide', function () { pergi = true; }, { once: true });
+  try { history.back(); } catch (e) {}
+  setTimeout(function () {
+    if (!pergi && !document.hidden && location.href === asal) {
+      location.href = 'index.html';
+    }
+  }, 400);
+}
+</script>
 </body>
 </html>
 

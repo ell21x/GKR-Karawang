@@ -1,14 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Paroki Kristus Raja Karawang",
-  "url": "https://parokikristusrajakarawang.org"
-}
-</script>
+  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paroki Kristus Raja Karawang</title>
@@ -102,24 +95,17 @@
   </script>
 
   <!-- ═══════════════════════════════════════════
-       SEO — Schema.org JSON-LD: WebSite + SearchAction
+       SEO — Schema.org JSON-LD: WebSite (nama situs di Google)
   ═══════════════════════════════════════════ -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://parokikristusrajakarawang.org/#website",
     "name": "Paroki Kristus Raja Karawang",
-    "alternateName": "kristus Raja Karawang",
-    "url": "https://parokikristusrajakarawang.org",
-    "inLanguage": "id",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://parokikristusrajakarawang.org/?s={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
+    "alternateName": ["GKR Karawang", "Paroki Kristus Raja", "Kristus Raja Karawang"],
+    "url": "https://parokikristusrajakarawang.org/",
+    "inLanguage": "id"
   }
   </script>
 
@@ -181,40 +167,9 @@
        SEO — Schema.org JSON-LD: SiteNavigationElement
        → Kunci munculnya Sitelinks di Google
   ═══════════════════════════════════════════ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Menu Navigasi Paroki Kristus Raja Karawang",
-    "itemListElement": [
-      {
-        "@type": "SiteLinksSearchBox",
-        "url": "https://parokikristusrajakarawang.org",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://parokikristusrajakarawang.org/?s={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      }
-    ]
-  }
-  </script>
+  
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SiteLinksSearchBox",
-    "url": "https://parokikristusrajakarawang.org/",
-    "potentialAction": [{
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://parokikristusrajakarawang.org/?s={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }]
-  }
-  </script>
+  
 
   <!-- ═══════════════════════════════════════════
        SEO — Schema.org JSON-LD: WebPage per Section
@@ -324,7 +279,6 @@
   }
   </script>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="search-highlight.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <style>
     .side-menu-label {
@@ -1617,23 +1571,40 @@
 
     <div class="ep-header">
       <div class="ep-header-left">
-        <span class="ep-badge">Artikel Baru</span>
-        <h2>Tambah Artikel</h2>
+        <div class="ep-header-title">
+          <span class="ep-badge">Langkah 1 dari 2</span>
+          <h2>Tulis Artikel Baru</h2>
+          <p class="ep-header-sub">Isi informasi dasar di bawah, lalu lanjut untuk menulis isi artikel.</p>
+        </div>
       </div>
-      <button class="ep-close" onclick="editorTutup('artikel')">✕</button>
+      <button class="ep-close" onclick="editorTutup('artikel')" title="Tutup">✕</button>
+    </div>
+
+    <div class="ep-steps">
+      <div class="ep-step is-active"><span class="ep-step-num">1</span><span>Info &amp; Sampul</span></div>
+      <div class="ep-step-line"></div>
+      <div class="ep-step"><span class="ep-step-num">2</span><span>Tulis Isi</span></div>
     </div>
 
     <div class="ep-body">
       <div class="ep-form-col">
 
-        <div class="ep-section-label">Informasi Artikel</div>
+        <div class="ep-section-label">Informasi Utama</div>
         <div class="ep-field">
-          <label>Judul Artikel</label>
-          <input type="text" id="artJudul" placeholder="Judul artikel...">
+          <label for="artJudul">Judul Artikel</label>
+          <input type="text" id="artJudul" placeholder="Contoh: PDPKK GKR Karawang Dikuatkan dalam Iman">
+          <div class="ep-help">Tulis 6–12 kata yang menggambarkan isi artikel.</div>
         </div>
+        <div class="ep-field">
+          <label for="artRingkasan">Ringkasan <span class="ep-counter" id="artRingkasanCount">0/200</span></label>
+          <textarea id="artRingkasan" rows="3" maxlength="200" placeholder="Ceritakan inti artikel dalam 1–2 kalimat..."></textarea>
+          <div class="ep-help">Muncul di kartu beranda dan saat artikel dibagikan.</div>
+        </div>
+
+        <div class="ep-section-label" style="margin-top:20px;">Kategori &amp; Tanggal</div>
         <div class="ep-row3">
           <div class="ep-field">
-            <label>Kategori</label>
+            <label for="artKategori">Kategori</label>
             <select id="artKategori">
               <option>Liturgi &amp; Perayaan</option>
               <option>Program Paroki</option>
@@ -1646,30 +1617,24 @@
             </select>
           </div>
           <div class="ep-field">
-            <label>Tanggal</label>
+            <label for="artTanggal">Tanggal</label>
             <input type="date" id="artTanggal">
           </div>
         </div>
-        <div class="ep-field">
-          <label>Ringkasan <span class="ep-hint">(tampil di kartu)</span></label>
-          <textarea id="artRingkasan" rows="5" placeholder="Ringkasan singkat artikel..."></textarea>
-        </div>
 
-        <div class="ep-section-label" style="margin-top:20px;">
-          Foto Artikel
-          <span class="ep-hint">— foto utama untuk kartu</span>
-        </div>
-        <div class="ep-foto-slots" id="artFotoSlots">
+        <div class="ep-section-label" style="margin-top:20px;">Foto Sampul</div>
+        <div class="ep-foto-slots ep-single" id="artFotoSlots">
           <div class="ep-foto-slot ep-slot-single" id="artSlot0" onclick="bukaGaleriSlot(0,'art')">
-            <div class="ep-slot-empty"><span>+</span><small>Foto Utama</small></div>
+            <div class="ep-slot-empty"><span>+</span><small>Pilih foto sampul</small></div>
           </div>
         </div>
+        <div class="ep-help">JPG, PNG, atau WEBP — ukuran ideal 1200×675 px.</div>
 
       </div>
 
       <!-- Preview -->
       <div class="ep-preview-col">
-        <div class="ep-section-label">Preview Kartu</div>
+        <div class="ep-section-label">Pratinjau di Beranda</div>
         <div class="ep-live-card" id="artLiveCard">
           <div class="ep-live-img" id="artLiveImg">
             <div class="ep-live-placeholder">Tambahkan foto</div>
@@ -1681,23 +1646,23 @@
             <div class="ep-live-meta" id="artLiveMeta">Tanggal</div>
           </div>
         </div>
-        <div class="ep-section-label" style="margin-top:20px;">Preview Foto</div>
-        <div class="ep-foto-preview-grid" id="artFotoPreviewGrid">
-          <div class="ep-fp-empty">Belum ada foto dipilih</div>
+
+        <div class="ep-tips">
+          <div class="ep-tips-title">Sebelum lanjut</div>
+          <div class="ep-tip" id="artTipJudul"><span class="ep-tip-dot">1</span><span>Judul sudah diisi</span></div>
+          <div class="ep-tip" id="artTipRingkasan"><span class="ep-tip-dot">2</span><span>Ringkasan 1–2 kalimat</span></div>
+          <div class="ep-tip" id="artTipFoto"><span class="ep-tip-dot">3</span><span>Foto sampul terpasang (opsional)</span></div>
         </div>
       </div>
 
     </div>
 
     <div class="ep-footer">
+      <span class="ep-footer-note">Data tersimpan sebagai draf dan bisa diedit lagi kapan saja.</span>
       <span id="artUploadMsg" class="ep-upload-msg hidden">✅ Berhasil!</span>
-      <button class="ep-btn-secondary ep-btn-exit" onclick="editorTutup('artikel')">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        Keluar Editor
-      </button>
       <button class="ep-btn-secondary" onclick="editorTutup('artikel')">Batal</button>
       <button class="ep-btn-primary ep-btn-next" onclick="artNext()">
-        Lanjut
+        Lanjut: Tulis Isi
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
     </div>
@@ -1713,23 +1678,40 @@
 
     <div class="ep-header">
       <div class="ep-header-left">
-        <span class="ep-badge ep-badge-green">Kegiatan Baru</span>
-        <h2>Tambah Kegiatan Pastoral</h2>
+        <div class="ep-header-title">
+          <span class="ep-badge ep-badge-green">Langkah 1 dari 2</span>
+          <h2>Tambah Kegiatan Pastoral</h2>
+          <p class="ep-header-sub">Isi informasi kegiatan, lalu lanjut untuk menulis cerita kegiatannya.</p>
+        </div>
       </div>
-      <button class="ep-close" onclick="editorTutup('pastoral')">✕</button>
+      <button class="ep-close" onclick="editorTutup('pastoral')" title="Tutup">✕</button>
+    </div>
+
+    <div class="ep-steps">
+      <div class="ep-step is-active"><span class="ep-step-num">1</span><span>Info &amp; Sampul</span></div>
+      <div class="ep-step-line"></div>
+      <div class="ep-step"><span class="ep-step-num">2</span><span>Tulis Isi</span></div>
     </div>
 
     <div class="ep-body">
       <div class="ep-form-col">
 
-        <div class="ep-section-label">Informasi Kegiatan</div>
+        <div class="ep-section-label">Informasi Utama</div>
         <div class="ep-field">
-          <label>Judul Kegiatan</label>
-          <input type="text" id="pasJudul" placeholder="Nama kegiatan...">
+          <label for="pasJudul">Judul Kegiatan</label>
+          <input type="text" id="pasJudul" placeholder="Contoh: Kerja Bakti Lingkungan St. Mikael">
+          <div class="ep-help">Nama kegiatan yang singkat dan jelas.</div>
         </div>
+        <div class="ep-field">
+          <label for="pasDesc">Deskripsi <span class="ep-counter" id="pasDescCount">0/260</span></label>
+          <textarea id="pasDesc" rows="3" maxlength="260" placeholder="Ceritakan inti kegiatan dalam 1–2 kalimat..."></textarea>
+          <div class="ep-help">Tampil di kartu beranda dan saat kegiatan dibagikan.</div>
+        </div>
+
+        <div class="ep-section-label" style="margin-top:20px;">Kategori &amp; Tanggal</div>
         <div class="ep-row3">
           <div class="ep-field">
-            <label>Kategori</label>
+            <label for="pasKategori">Kategori</label>
             <select id="pasKategori">
               <option>Liturgi &amp; Perayaan</option>
               <option>Program Paroki</option>
@@ -1741,30 +1723,24 @@
             </select>
           </div>
           <div class="ep-field">
-            <label>Tanggal</label>
+            <label for="pasTanggal">Tanggal</label>
             <input type="date" id="pasTanggal">
           </div>
         </div>
-        <div class="ep-field">
-          <label>Deskripsi <span class="ep-hint">(tampil di kartu)</span></label>
-          <textarea id="pasDesc" rows="5" placeholder="Ceritakan kegiatan ini..."></textarea>
-        </div>
 
-        <div class="ep-section-label" style="margin-top:20px;">
-          Foto Kegiatan
-          <span class="ep-hint">— foto utama untuk kartu</span>
-        </div>
-        <div class="ep-foto-slots" id="pasFotoSlots">
+        <div class="ep-section-label" style="margin-top:20px;">Foto Sampul</div>
+        <div class="ep-foto-slots ep-single" id="pasFotoSlots">
           <div class="ep-foto-slot ep-slot-single" id="pasSlot0" onclick="bukaGaleriSlot(0,'pas')">
-            <div class="ep-slot-empty"><span>+</span><small>Foto Utama</small></div>
+            <div class="ep-slot-empty"><span>+</span><small>Pilih foto sampul</small></div>
           </div>
         </div>
+        <div class="ep-help">JPG, PNG, atau WEBP — ukuran ideal 1200×675 px.</div>
 
       </div>
 
       <!-- Preview -->
       <div class="ep-preview-col">
-        <div class="ep-section-label">Preview Kartu</div>
+        <div class="ep-section-label">Pratinjau di Beranda</div>
         <div class="ep-live-card" id="pasLiveCard">
           <div class="ep-live-img" id="pasLiveImg">
             <div class="ep-live-placeholder">Tambahkan</div>
@@ -1776,23 +1752,23 @@
             <div class="ep-live-meta" id="pasLiveMeta">Tanggal</div>
           </div>
         </div>
-        <div class="ep-section-label" style="margin-top:20px;">Preview Foto</div>
-        <div class="ep-foto-preview-grid" id="pasFotoPreviewGrid">
-          <div class="ep-fp-empty">Belum ada foto dipilih</div>
+
+        <div class="ep-tips">
+          <div class="ep-tips-title">Sebelum lanjut</div>
+          <div class="ep-tip" id="pasTipJudul"><span class="ep-tip-dot">1</span><span>Judul sudah diisi</span></div>
+          <div class="ep-tip" id="pasTipDesc"><span class="ep-tip-dot">2</span><span>Deskripsi 1–2 kalimat</span></div>
+          <div class="ep-tip" id="pasTipFoto"><span class="ep-tip-dot">3</span><span>Foto sampul terpasang (opsional)</span></div>
         </div>
       </div>
 
     </div>
 
     <div class="ep-footer">
+      <span class="ep-footer-note">Data tersimpan sebagai draf dan bisa diedit lagi kapan saja.</span>
       <span id="pasUploadMsg" class="ep-upload-msg hidden">✅ Berhasil!</span>
-      <button class="ep-btn-secondary ep-btn-exit" onclick="editorTutup('pastoral')">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        Keluar Editor
-      </button>
       <button class="ep-btn-secondary" onclick="editorTutup('pastoral')">Batal</button>
       <button class="ep-btn-primary ep-btn-next" onclick="pasNext()">
-        Lanjut
+        Lanjut: Tulis Isi
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
     </div>
