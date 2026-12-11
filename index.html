@@ -814,8 +814,8 @@
     var d = new Date();
     d.setHours(0, 0, 0, 0);
     if (d.getTime() === hariIni) return;
-    var fab = document.getElementById('btnKeluarEditor');
-    if (fab && !fab.classList.contains('fab-hidden')) return;
+    var toolbar = document.getElementById('editorToolbar');
+    if (toolbar && !toolbar.classList.contains('hidden')) return;
     location.reload();
   }, 60000);
 
@@ -1088,21 +1088,33 @@
     <img src="OSC.jpeg" alt="100 Tahun Crosiers Paroki Kristus Raja Karawang" style="width:100%; margin-bottom:15px;">
 
     <!-- Slideshow Pengumuman -->
-    <section class="lokasi" id="pengumuman" style="background:#fff8f0; border-radius:16px; margin-bottom:24px; padding:30px 20px;">
-      <h2 style="font-family:'DM Serif Display',serif; color:#4a2400; margin-bottom:18px;">Pengumuman</h2>
-      <div class="slideshow-wrapper">
-        <div class="slide fade"><img src="umumnov1.jpg" alt="pengumuman 1"></div>
-        <div class="slide fade"><img src="umumnov2.jpg" alt="pengumuman 2"></div>
-        <div class="slide fade"><img src="umumnov4.jpg" alt="pengumuman 3"></div>
-        
-        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-        <a class="next" onclick="plusSlides(1)">&#10095;</a>
+    <section class="lokasi pm-section" id="pengumuman">
+      <div class="pm-sec-head">
+        <div class="pm-sec-title">
+          <span class="pm-sec-kicker">Info Umat</span>
+          <h2>Pengumuman</h2>
+        </div>
+        <span class="pm-sec-count" id="pmSecCount"></span>
       </div>
-      <div class="dots-box">
-        <span class="dot" onclick="currentSlide(1)"></span>
-        <span class="dot" onclick="currentSlide(2)"></span>
-        <span class="dot" onclick="currentSlide(3)"></span>
-        
+
+      <div class="slideshow-wrapper pm-stage" id="pmSlideshow">
+        <div class="slide fade is-active"><img src="umumnov1.jpg" alt="Pengumuman paroki"></div>
+        <div class="slide fade"><img src="umumnov2.jpg" alt="Pengumuman paroki"></div>
+        <div class="slide fade"><img src="umumnov4.jpg" alt="Pengumuman paroki"></div>
+        <button class="pm-nav prev" type="button" onclick="plusSlides(-1)" aria-label="Pengumuman sebelumnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="pm-nav next" type="button" onclick="plusSlides(1)" aria-label="Pengumuman berikutnya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="pm-caption hidden" id="pmCaption"></div>
+
+      <div class="dots-box pm-dots" id="pmDots">
+        <button class="dot active-dot" type="button" onclick="currentSlide(1)" aria-label="Foto 1"></button>
+        <button class="dot" type="button" onclick="currentSlide(2)" aria-label="Foto 2"></button>
+        <button class="dot" type="button" onclick="currentSlide(3)" aria-label="Foto 3"></button>
       </div>
     </section>
 
@@ -1543,23 +1555,45 @@
   </div>
 </div>
 
-<!-- EDITOR TOOLBAR -->
-<div id="editorToolbar" class="editor-toolbar hidden">
+<!-- EDITOR TOOLBAR — dock mengambang di bawah -->
+<div id="editorToolbar" class="editor-toolbar hidden" role="toolbar" aria-label="Alat editor konten">
   <div class="editor-toolbar-inner">
-    <span class="editor-toolbar-label">✏️ Mode Editor</span>
-    <button class="editor-tool-btn" onclick="editorBuka('artikel')">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-      Artikel Baru
+    <div class="ed-status" title="Mode editor aktif">
+      <span class="ed-status-dot"></span>
+      <span class="ed-status-text">
+        <strong>Mode Editor</strong>
+        <small>Draf tersimpan di perangkat ini</small>
+      </span>
+    </div>
+
+    <span class="ed-divider"></span>
+
+    <button class="ed-btn ed-btn-primary" onclick="editorBuka('artikel')" title="Buat artikel baru">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span class="ed-label-full">Artikel Baru</span>
+      <span class="ed-label-short">Artikel</span>
     </button>
-    <button class="editor-tool-btn" onclick="editorBuka('pastoral')">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-      Kegiatan Pastoral
+    <button class="ed-btn" onclick="editorBuka('pastoral')" title="Buat kegiatan pastoral baru">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="ed-label-full">Kegiatan Pastoral</span>
+      <span class="ed-label-short">Kegiatan</span>
     </button>
-    <button class="editor-tool-btn editor-tool-sim" onclick="infoSimulasi()">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-      Simulasi
+    <button class="ed-btn" onclick="editorBuka('pengumuman')" title="Kelola pengumuman di beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 8a4 4 0 0 1 0 8"/><path d="M18 5a8 8 0 0 1 0 14"/></svg>
+      <span class="ed-label-full">Pengumuman</span>
+      <span class="ed-label-short">Pengumuman</span>
     </button>
-    <button class="editor-logout-btn" onclick="doEditorLogout()">Keluar</button>
+    <button class="ed-btn ed-btn-ghost" onclick="infoSimulasi()" title="Lihat simulasi tanggal &amp; tema">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Simulasi</span>
+    </button>
+
+    <span class="ed-divider"></span>
+
+    <button class="ed-btn ed-btn-exit" onclick="doEditorLogout()" title="Keluar dari mode editor">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>Keluar</span>
+    </button>
   </div>
 </div>
 
@@ -1630,6 +1664,13 @@
         </div>
         <div class="ep-help">JPG, PNG, atau WEBP — ukuran ideal 1200×675 px.</div>
 
+        <div class="ep-tips">
+          <div class="ep-tips-title">Sebelum lanjut</div>
+          <div class="ep-tip" id="artTipJudul"><span class="ep-tip-dot">1</span><span>Judul sudah diisi</span></div>
+          <div class="ep-tip" id="artTipRingkasan"><span class="ep-tip-dot">2</span><span>Ringkasan 1–2 kalimat</span></div>
+          <div class="ep-tip" id="artTipFoto"><span class="ep-tip-dot">3</span><span>Foto sampul terpasang (opsional)</span></div>
+        </div>
+
       </div>
 
       <!-- Preview -->
@@ -1645,13 +1686,6 @@
             <div class="ep-live-ring" id="artLiveRing">Ringkasan...</div>
             <div class="ep-live-meta" id="artLiveMeta">Tanggal</div>
           </div>
-        </div>
-
-        <div class="ep-tips">
-          <div class="ep-tips-title">Sebelum lanjut</div>
-          <div class="ep-tip" id="artTipJudul"><span class="ep-tip-dot">1</span><span>Judul sudah diisi</span></div>
-          <div class="ep-tip" id="artTipRingkasan"><span class="ep-tip-dot">2</span><span>Ringkasan 1–2 kalimat</span></div>
-          <div class="ep-tip" id="artTipFoto"><span class="ep-tip-dot">3</span><span>Foto sampul terpasang (opsional)</span></div>
         </div>
       </div>
 
@@ -1736,6 +1770,13 @@
         </div>
         <div class="ep-help">JPG, PNG, atau WEBP — ukuran ideal 1200×675 px.</div>
 
+        <div class="ep-tips">
+          <div class="ep-tips-title">Sebelum lanjut</div>
+          <div class="ep-tip" id="pasTipJudul"><span class="ep-tip-dot">1</span><span>Judul sudah diisi</span></div>
+          <div class="ep-tip" id="pasTipDesc"><span class="ep-tip-dot">2</span><span>Deskripsi 1–2 kalimat</span></div>
+          <div class="ep-tip" id="pasTipFoto"><span class="ep-tip-dot">3</span><span>Foto sampul terpasang (opsional)</span></div>
+        </div>
+
       </div>
 
       <!-- Preview -->
@@ -1751,13 +1792,6 @@
             <div class="ep-live-ring" id="pasLiveDesc">Deskripsi...</div>
             <div class="ep-live-meta" id="pasLiveMeta">Tanggal</div>
           </div>
-        </div>
-
-        <div class="ep-tips">
-          <div class="ep-tips-title">Sebelum lanjut</div>
-          <div class="ep-tip" id="pasTipJudul"><span class="ep-tip-dot">1</span><span>Judul sudah diisi</span></div>
-          <div class="ep-tip" id="pasTipDesc"><span class="ep-tip-dot">2</span><span>Deskripsi 1–2 kalimat</span></div>
-          <div class="ep-tip" id="pasTipFoto"><span class="ep-tip-dot">3</span><span>Foto sampul terpasang (opsional)</span></div>
         </div>
       </div>
 
@@ -1779,6 +1813,88 @@
 <!-- ══════════════════════════════════════════
      GALERI FOTO MODAL
 ══════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════
+     PANEL PENGUMUMAN — kelola galeri beranda
+══════════════════════════════════════════ -->
+<div id="panelPengumuman" class="ep-overlay hidden">
+  <div class="ep-container pm-container">
+
+    <div class="ep-header">
+      <div class="ep-header-left">
+        <div class="ep-header-title">
+          <span class="ep-badge ep-badge-green">Kelola Beranda</span>
+          <h2>Pengumuman</h2>
+          <p class="ep-header-sub">Tampil sebagai galeri geser di beranda. Satu pengumuman bisa berisi beberapa foto.</p>
+        </div>
+      </div>
+      <button class="ep-close" onclick="editorTutup('pengumuman')" title="Tutup">✕</button>
+    </div>
+
+    <div class="ep-body pm-body">
+      <aside class="pm-list-col">
+        <div class="pm-list-head">
+          <span class="pm-list-title">Daftar</span>
+          <button class="pm-add-btn" onclick="pmBaru()">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            Baru
+          </button>
+        </div>
+        <div id="pmList" class="pm-list"></div>
+        <div class="pm-list-foot">Urutan tampil mengikuti urutan daftar.</div>
+      </aside>
+
+      <section class="pm-form-col">
+        <div id="pmEmpty" class="pm-empty">
+          <div class="pm-empty-ico">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 8a4 4 0 0 1 0 8"/><path d="M18 5a8 8 0 0 1 0 14"/></svg>
+          </div>
+          <p>Belum ada pengumuman dipilih.</p>
+          <button class="pm-add-btn" onclick="pmBaru()">Buat pengumuman pertama</button>
+        </div>
+
+        <div id="pmForm" class="hidden">
+          <div class="ep-field">
+            <label for="pmJudul">Judul <span class="pm-optional">opsional</span></label>
+            <input type="text" id="pmJudul" maxlength="70" placeholder="Contoh: Jadwal Misa Natal 2026" oninput="pmDraftInput()">
+          </div>
+          <div class="ep-field">
+            <label for="pmIsi">Keterangan <span class="ep-counter" id="pmIsiCount">0/160</span></label>
+            <textarea id="pmIsi" rows="3" maxlength="160" placeholder="Tambahkan keterangan singkat..." oninput="pmDraftInput()"></textarea>
+          </div>
+
+          <div class="ep-section-label">Foto <span class="pm-optional">— bisa lebih dari satu</span></div>
+          <div id="pmFotoGrid" class="pm-foto-grid"></div>
+          <div class="pm-foto-actions">
+            <button class="pm-ghost-btn" onclick="pmPilihGaleri()">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Pilih dari Galeri
+            </button>
+            <button class="pm-ghost-btn" onclick="document.getElementById('pmFileInput').click()">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Unggah dari Perangkat
+            </button>
+            <input type="file" id="pmFileInput" accept="image/*" multiple hidden onchange="pmUploadFoto(this)">
+          </div>
+
+          <label class="pm-switch">
+            <input type="checkbox" id="pmAktif" checked onchange="pmDraftInput()">
+            <span class="pm-switch-track"><span class="pm-switch-thumb"></span></span>
+            <span class="pm-switch-text">Tampilkan di beranda</span>
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <div class="ep-footer pm-footer">
+      <button id="pmHapusBtn" class="pm-danger-btn hidden" onclick="pmHapus()">Hapus</button>
+      <span class="ep-footer-note" id="pmHint">Perubahan langsung tampil di beranda setelah disimpan.</span>
+      <button class="ep-btn-secondary" onclick="editorTutup('pengumuman')">Tutup</button>
+      <button id="pmSimpanBtn" class="ep-btn-primary ep-btn-next hidden" onclick="pmSimpan()">Simpan Pengumuman</button>
+    </div>
+
+  </div>
+</div>
+
 <div id="galeriModal" class="editor-modal-overlay hidden">
   <div class="galeri-box">
     <div class="galeri-head">
@@ -2512,12 +2628,6 @@ reveals.forEach(el => revealObs.observe(el));
 </div>
 <button id="fabMain" class="fab-main fab-hidden" onclick="toggleFab()" title="Tambah Konten">
   <svg id="fabIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-</button>
-
-<!-- TOMBOL KELUAR MODE EDITOR — kanan bawah, hanya muncul saat editor aktif -->
-<button id="btnKeluarEditor" class="fab-keluar-editor fab-hidden" onclick="doEditorLogout()" title="Keluar Mode Editor">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-  Keluar Editor
 </button>
 
 <script>

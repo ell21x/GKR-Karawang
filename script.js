@@ -175,30 +175,118 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =========================================
-     SLIDESHOW PENGUMUMAN
+     SLIDESHOW PENGUMUMAN (dinamis)
+     Slide & dot dibangun dari data pengumuman,
+     jadi jumlahnya selalu mengikuti jumlah foto.
   ========================================= */
   let slideIndex = 1;
-  const slides = document.querySelectorAll(".slide");
-  const dots   = document.querySelectorAll(".dot");
+  let slideTimer = null;
+
+  function pmSlideEls() { return document.querySelectorAll('#pmSlideshow .slide'); }
+  function pmDotEls()   { return document.querySelectorAll('#pmDots .dot'); }
 
   function showSlides(n) {
+    const slides = pmSlideEls();
     if (!slides.length) return;
 
-    if (n > slides.length) slideIndex = 1;
-    if (n < 1) slideIndex = slides.length;
+    if (typeof n === 'number' && !isNaN(n)) slideIndex = n;
+    if (slideIndex > slides.length) slideIndex = 1;
+    if (slideIndex < 1) slideIndex = slides.length;
 
-    slides.forEach(s => s.style.display = "none");
-    dots.forEach(d => d.classList.remove("active-dot"));
+    slides.forEach(s => s.classList.remove('is-active'));
+    pmDotEls().forEach(d => d.classList.remove('active-dot', 'active'));
 
-    slides[slideIndex - 1].style.display = "block";
-    if (dots[slideIndex - 1]) dots[slideIndex - 1].classList.add("active-dot");
+    const active = slides[slideIndex - 1];
+    active.classList.add('is-active');
+    const dot = pmDotEls()[slideIndex - 1];
+    if (dot) dot.classList.add('active-dot', 'active');
+
+    // Keterangan di bawah foto (tidak menutupi isi poster)
+    const cap = document.getElementById('pmCaption');
+    if (cap) {
+      const judul = active.getAttribute('data-judul') || '';
+      const isi = active.getAttribute('data-isi') || '';
+      if (judul || isi) {
+        cap.classList.remove('hidden');
+        cap.innerHTML = '';
+        if (judul) {
+          const st = document.createElement('strong');
+          st.textContent = judul;
+          cap.appendChild(st);
+        }
+        if (isi) {
+          const sp = document.createElement('span');
+          sp.textContent = isi;
+          cap.appendChild(sp);
+        }
+      } else {
+        cap.innerHTML = '';
+        cap.classList.add('hidden');
+      }
+    }
   }
 
-  window.plusSlides    = (n) => showSlides(slideIndex += n);
-  window.currentSlide  = (n) => showSlides(slideIndex = n);
+  function stopSlideAuto() {
+    if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+  }
 
-  showSlides(slideIndex);
-  setInterval(() => window.plusSlides(1), 5000);
+  function startSlideAuto() {
+    stopSlideAuto();
+    if (pmSlideEls().length < 2) return;
+    slideTimer = setInterval(() => showSlides(slideIndex + 1), 6500);
+  }
+
+  function plusSlides(n) {
+    showSlides(slideIndex += n);
+    startSlideAuto();
+  }
+
+  function currentSlide(n) {
+    showSlides(slideIndex = n);
+    startSlideAuto();
+  }
+
+  window.plusSlides   = plusSlides;
+  window.currentSlide = currentSlide;
+
+  // Jembatan untuk renderPengumuman() di scope global:
+  // slideIndex hanya hidup di dalam callback ini.
+  window.pmSlideshowSync = function () {
+    const total = pmSlideEls().length;
+    if (!total) { stopSlideAuto(); return; }
+    if (slideIndex > total) slideIndex = 1;
+    showSlides(slideIndex);
+    startSlideAuto();
+  };
+  window.pmSlideshowStop = stopSlideAuto;
+
+  // Jeda otomatis saat kursor di atas galeri
+  document.addEventListener('DOMContentLoaded', () => {
+    const stage = document.getElementById('pmSlideshow');
+    if (!stage) return;
+    stage.addEventListener('mouseenter', stopSlideAuto);
+    stage.addEventListener('mouseleave', startSlideAuto);
+    showSlides(1);
+
+    // Geser dengan jari (mobile) — terasa seperti aplikasi
+    let touchX = 0, touchY = 0;
+    stage.addEventListener('touchstart', e => {
+      const t = e.changedTouches[0];
+      touchX = t.clientX;
+      touchY = t.clientY;
+      stopSlideAuto();
+    }, { passive: true });
+    stage.addEventListener('touchend', e => {
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchX;
+      const dy = t.clientY - touchY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        plusSlides(dx < 0 ? 1 : -1);
+      } else {
+        startSlideAuto();
+      }
+    }, { passive: true });
+  });
 
 
   /* =========================================
@@ -447,14 +535,7 @@ function doEditorLogin() {
     document.getElementById('editorUsername').value = '';
     document.getElementById('editorPassword').value = '';
     toggleDelButtons(true);
-    // Show FAB
-    const fab = document.getElementById('fabMain');
-    const fabMenu = document.getElementById('fabMenu');
-    if (fab) fab.classList.remove('fab-hidden');
-    if (fabMenu) fabMenu.classList.add('fab-hidden'); // menu starts closed
-    // Show Keluar Editor button
-    const btnKeluar = document.getElementById('btnKeluarEditor');
-    if (btnKeluar) btnKeluar.classList.remove('fab-hidden');
+    // FAB lama tidak dipakai lagi — semua aksi ada di dock editor
   } else {
     document.getElementById('editorLoginError').classList.remove('hidden');
     document.getElementById('editorPassword').value = '';
@@ -476,15 +557,13 @@ function doEditorLogout() {
   document.body.style.paddingTop = '';
   editorTutup('artikel');
   editorTutup('pastoral');
+  editorTutup('pengumuman');
   toggleDelButtons(false);
-  // Hide FAB
+  // Pastikan sisa tombol mengambang lama tetap tersembunyi
   const fab = document.getElementById('fabMain');
   const fabMenu = document.getElementById('fabMenu');
   if (fab) fab.classList.add('fab-hidden');
   if (fabMenu) fabMenu.classList.add('fab-hidden');
-  // Hide Keluar Editor button
-  const btnKeluar = document.getElementById('btnKeluarEditor');
-  if (btnKeluar) btnKeluar.classList.add('fab-hidden');
 }
 
 let fabOpen = false;
@@ -539,6 +618,10 @@ function editorBuka(type) {
     resetArtForm();
     document.getElementById('panelArtikel').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+  } else if (type === 'pengumuman') {
+    pmBuka();
+    document.getElementById('panelPengumuman').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
   } else {
     resetPasForm();
     document.getElementById('panelPastoral').classList.remove('hidden');
@@ -547,8 +630,13 @@ function editorBuka(type) {
 }
 
 function editorTutup(type) {
-  const id = type === 'artikel' ? 'panelArtikel' : 'panelPastoral';
-  document.getElementById(id).classList.add('hidden');
+  const map = {
+    artikel:    'panelArtikel',
+    pastoral:   'panelPastoral',
+    pengumuman: 'panelPengumuman'
+  };
+  const el = document.getElementById(map[type] || 'panelArtikel');
+  if (el) el.classList.add('hidden');
   document.body.style.overflow = '';
 }
 
@@ -624,6 +712,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load dari localStorage saat halaman dibuka
   loadFromStorage();
+  loadPengumuman();
+  renderPengumuman();
 });
 
 function updateArtLiveCard() {
@@ -830,6 +920,11 @@ function prosesUploadFile(file) {
 
 function galeriKonfirmasiUpload(src, e) {
   if (e) e.stopPropagation();
+  if (galeriTargetType === 'pm') {
+    pmTambahFoto(src);
+    closeGaleri();
+    return;
+  }
   if (galeriTargetType === 'art') artFotos[galeriTargetSlot] = src;
   else pasFotos[galeriTargetSlot] = src;
   renderFotoSlot(galeriTargetSlot, galeriTargetType, src);
@@ -953,6 +1048,11 @@ function pakaiGambar() {
   if (!galeriSelectedSrc) { alert('Pilih foto terlebih dahulu.'); return; }
   const type = galeriTargetType;
   const slot = galeriTargetSlot;
+  if (type === 'pm') {
+    pmTambahFoto(galeriSelectedSrc);
+    closeGaleri();
+    return;
+  }
   if (type === 'art') artFotos[slot] = galeriSelectedSrc;
   else pasFotos[slot] = galeriSelectedSrc;
   renderFotoSlot(slot, type, galeriSelectedSrc);
@@ -2830,3 +2930,410 @@ function infoSimulasi() {
     muatBacaan();
   }
 })();
+
+/* =========================================
+   PENGUMUMAN — DATA, EDITOR, GALERI BERANDA
+   Satu pengumuman = 1..12 foto.
+   Slide & dot di beranda mengikuti total foto.
+========================================= */
+const PM_KEY = 'gkr_pengumuman';
+const PM_MAX_FOTOS = 12;
+let pmItems = [];
+let pmEditingId = null;
+let pmDraft = null;
+let pmBusyFlag = false;
+
+function pmUid() {
+  return 'pm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+}
+
+function pmEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function pmDefaultItems() {
+  const now = Date.now();
+  return [
+    { id: 'pm-default-1', judul: '', isi: '', aktif: true, ts: now, fotos: ['umumnov1.jpg'] },
+    { id: 'pm-default-2', judul: '', isi: '', aktif: true, ts: now, fotos: ['umumnov2.jpg'] },
+    { id: 'pm-default-3', judul: '', isi: '', aktif: true, ts: now, fotos: ['umumnov4.jpg'] }
+  ];
+}
+
+function pmNormalize(it) {
+  return {
+    id: (it && it.id) ? String(it.id) : pmUid(),
+    judul: (it && it.judul) ? String(it.judul) : '',
+    isi: (it && it.isi) ? String(it.isi) : '',
+    aktif: it ? it.aktif !== false : true,
+    ts: (it && it.ts) ? Number(it.ts) : Date.now(),
+    fotos: (it && Array.isArray(it.fotos))
+      ? it.fotos.filter(s => typeof s === 'string' && s)
+      : []
+  };
+}
+
+function loadPengumuman() {
+  let arr = [];
+  const raw = localStorage.getItem(PM_KEY);
+  if (raw === null) {
+    arr = pmDefaultItems();
+    pmSaveRaw(arr);
+  } else {
+    try { arr = JSON.parse(raw); } catch (e) { arr = []; }
+    if (!Array.isArray(arr)) arr = [];
+  }
+  pmItems = arr.map(pmNormalize);
+  return pmItems;
+}
+
+function pmSaveRaw(arr) {
+  try {
+    localStorage.setItem(PM_KEY, JSON.stringify(arr));
+    return true;
+  } catch (e) {
+    pmToast('Penyimpanan browser penuh. Hapus beberapa foto lalu coba lagi.', 'error');
+    return false;
+  }
+}
+
+function pmVisibleSlides() {
+  const out = [];
+  pmItems.forEach(it => {
+    if (!it.aktif) return;
+    it.fotos.forEach(src => out.push({ src: src, judul: it.judul, isi: it.isi }));
+  });
+  return out;
+}
+
+function renderPengumuman() {
+  const wrap = document.getElementById('pmSlideshow');
+  if (!wrap) return;
+  const dotsBox = document.getElementById('pmDots');
+  const countEl = document.getElementById('pmSecCount');
+  const slides = pmVisibleSlides();
+  const aktif = pmItems.filter(i => i.aktif).length;
+
+  if (countEl) {
+    countEl.textContent = slides.length
+      ? slides.length + ' foto · ' + aktif + ' pengumuman'
+      : '';
+  }
+
+  if (!slides.length) {
+    if (window.pmSlideshowStop) window.pmSlideshowStop();
+    wrap.innerHTML = `
+      <div class="pm-slide-empty">
+        <div class="pm-slide-empty-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 8a4 4 0 0 1 0 8"/><path d="M18 5a8 8 0 0 1 0 14"/></svg>
+        </div>
+        <p>Belum ada pengumuman untuk ditampilkan.</p>
+      </div>`;
+    if (dotsBox) dotsBox.innerHTML = '';
+    return;
+  }
+
+  wrap.innerHTML = slides.map((s, i) => `
+    <div class="slide fade${i === 0 ? ' is-active' : ''}" data-judul="${pmEsc(s.judul)}" data-isi="${pmEsc(s.isi)}">
+      <img src="${s.src}" alt="${pmEsc(s.judul || 'Pengumuman paroki')}"${i === 0 ? '' : ' loading="lazy"'}>
+    </div>`).join('') + (slides.length > 1 ? `
+    <button class="pm-nav prev" type="button" onclick="plusSlides(-1)" aria-label="Pengumuman sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="pm-nav next" type="button" onclick="plusSlides(1)" aria-label="Pengumuman berikutnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+    </button>` : '');
+
+  if (dotsBox) {
+    dotsBox.innerHTML = slides.length > 1
+      ? slides.map((_, i) =>
+          `<button class="dot${i === 0 ? ' active-dot active' : ''}" type="button" onclick="currentSlide(${i + 1})" aria-label="Foto ${i + 1}"></button>`
+        ).join('')
+      : '';
+  }
+
+  if (window.pmSlideshowSync) window.pmSlideshowSync();
+}
+
+/* ─── PANEL EDITOR ───────────────────────── */
+function pmBuka() {
+  loadPengumuman();
+  pmEditingId = null;
+  pmDraft = null;
+  pmRenderList();
+  if (pmItems.length) pmOpenItem(pmItems[0].id);
+  else pmShowEmpty();
+  renderPengumuman();
+}
+
+function pmShowEmpty() {
+  const empty = document.getElementById('pmEmpty');
+  const form = document.getElementById('pmForm');
+  if (empty) empty.classList.remove('hidden');
+  if (form) form.classList.add('hidden');
+  const hapus = document.getElementById('pmHapusBtn');
+  const simpan = document.getElementById('pmSimpanBtn');
+  if (hapus) hapus.classList.add('hidden');
+  if (simpan) simpan.classList.add('hidden');
+}
+
+function pmRenderList() {
+  const list = document.getElementById('pmList');
+  if (!list) return;
+  if (!pmItems.length) {
+    list.innerHTML = '<div class="pm-list-empty">Belum ada pengumuman.</div>';
+    return;
+  }
+  list.innerHTML = pmItems.map((it, idx) => {
+    const cover = it.fotos[0] || '';
+    const active = it.id === pmEditingId ? ' active' : '';
+    const off = it.aktif ? '' : ' off';
+    return `<button class="pm-list-item${active}${off}" type="button" onclick="pmOpenItem('${it.id}')">
+      <span class="pm-li-thumb">${cover ? `<img src="${cover}" alt="">` : '<span class="pm-li-noimg">▤</span>'}</span>
+      <span class="pm-li-main">
+        <span class="pm-li-title">${pmEsc(it.judul || 'Tanpa judul')}</span>
+        <span class="pm-li-meta">${it.fotos.length} foto · ${it.aktif ? 'Tampil' : 'Disembunyikan'}</span>
+      </span>
+      <span class="pm-li-index">${idx + 1}</span>
+    </button>`;
+  }).join('');
+}
+
+function pmOpenItem(id) {
+  const it = pmItems.find(x => x.id === id);
+  if (!it) return;
+  pmEditingId = id;
+  pmDraft = { id: it.id, judul: it.judul, isi: it.isi, aktif: it.aktif, ts: it.ts, fotos: it.fotos.slice() };
+  const empty = document.getElementById('pmEmpty');
+  const form = document.getElementById('pmForm');
+  if (empty) empty.classList.add('hidden');
+  if (form) form.classList.remove('hidden');
+  document.getElementById('pmJudul').value = pmDraft.judul;
+  document.getElementById('pmIsi').value = pmDraft.isi;
+  document.getElementById('pmAktif').checked = pmDraft.aktif;
+  document.getElementById('pmHapusBtn').classList.remove('hidden');
+  document.getElementById('pmSimpanBtn').classList.remove('hidden');
+  pmUpdateCount();
+  pmRenderFotoGrid();
+  pmRenderList();
+}
+
+function pmBaru() {
+  pmEditingId = null;
+  pmDraft = { id: pmUid(), judul: '', isi: '', aktif: true, ts: Date.now(), fotos: [] };
+  const empty = document.getElementById('pmEmpty');
+  const form = document.getElementById('pmForm');
+  if (empty) empty.classList.add('hidden');
+  if (form) form.classList.remove('hidden');
+  document.getElementById('pmJudul').value = '';
+  document.getElementById('pmIsi').value = '';
+  document.getElementById('pmAktif').checked = true;
+  document.getElementById('pmHapusBtn').classList.add('hidden');
+  document.getElementById('pmSimpanBtn').classList.remove('hidden');
+  pmUpdateCount();
+  pmRenderFotoGrid();
+  pmRenderList();
+  setTimeout(() => {
+    const j = document.getElementById('pmJudul');
+    if (j) j.focus();
+  }, 60);
+}
+
+function pmDraftInput() {
+  if (!pmDraft) return;
+  const j = document.getElementById('pmJudul');
+  const i = document.getElementById('pmIsi');
+  const a = document.getElementById('pmAktif');
+  pmDraft.judul = j ? j.value : pmDraft.judul;
+  pmDraft.isi = i ? i.value : pmDraft.isi;
+  pmDraft.aktif = a ? a.checked : pmDraft.aktif;
+  pmUpdateCount();
+}
+
+function pmUpdateCount() {
+  const i = document.getElementById('pmIsi');
+  const c = document.getElementById('pmIsiCount');
+  if (c && i) c.textContent = i.value.length + '/160';
+}
+
+function pmRenderFotoGrid() {
+  const grid = document.getElementById('pmFotoGrid');
+  if (!grid) return;
+  const fotos = pmDraft ? pmDraft.fotos : [];
+  if (!fotos.length) {
+    grid.innerHTML = '<div class="pm-foto-empty">Belum ada foto. Tambahkan minimal satu foto agar tampil di beranda.</div>';
+    return;
+  }
+  grid.innerHTML = fotos.map((src, i) => `
+    <div class="pm-foto-item">
+      <img src="${src}" alt="Foto ${i + 1}">
+      ${i === 0 ? '<span class="pm-foto-cover">Sampul</span>' : ''}
+      <button type="button" class="pm-foto-del" onclick="pmHapusFoto(${i})" title="Hapus foto" aria-label="Hapus foto">✕</button>
+    </div>`).join('');
+}
+
+function pmTambahFoto(src) {
+  if (!pmDraft || !src) return;
+  if (pmDraft.fotos.length >= PM_MAX_FOTOS) {
+    pmToast('Maksimal ' + PM_MAX_FOTOS + ' foto per pengumuman.', 'error');
+    return;
+  }
+  if (pmDraft.fotos.indexOf(src) !== -1) {
+    pmToast('Foto itu sudah ada di daftar.', 'error');
+    return;
+  }
+  pmDraft.fotos.push(src);
+  pmRenderFotoGrid();
+  pmToast('Foto ditambahkan.', 'ok');
+}
+
+function pmHapusFoto(i) {
+  if (!pmDraft) return;
+  pmDraft.fotos.splice(i, 1);
+  pmRenderFotoGrid();
+}
+
+function pmPilihGaleri() {
+  if (!pmDraft) return;
+  bukaGaleriSlot(-1, 'pm');
+}
+
+function pmCompress(file, cb) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const dataUrl = e.target.result;
+    const img = new Image();
+    img.onload = () => {
+      const MAX = 1500;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (!w || !h) { cb(dataUrl); return; }
+      if (Math.max(w, h) > MAX) {
+        const s = MAX / Math.max(w, h);
+        w = Math.round(w * s);
+        h = Math.round(h * s);
+      }
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = w;
+        cv.height = h;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(cv.toDataURL('image/jpeg', 0.82));
+      } catch (err) {
+        cb(dataUrl);
+      }
+    };
+    img.onerror = () => cb(dataUrl);
+    img.src = dataUrl;
+  };
+  reader.onerror = () => cb(null);
+  reader.readAsDataURL(file);
+}
+
+function pmSetBusy(on) {
+  pmBusyFlag = on;
+  const hint = document.getElementById('pmHint');
+  if (hint) {
+    if (on) {
+      if (!hint.dataset.old) hint.dataset.old = hint.textContent;
+      hint.textContent = 'Memproses foto...';
+    } else if (hint.dataset.old) {
+      hint.textContent = hint.dataset.old;
+      delete hint.dataset.old;
+    }
+  }
+  const grid = document.getElementById('pmFotoGrid');
+  if (grid) grid.classList.toggle('pm-loading', !!on);
+}
+
+async function pmUploadFoto(input) {
+  const files = Array.prototype.slice.call(input.files || [])
+    .filter(f => f.type && f.type.indexOf('image/') === 0);
+  if (!files.length) { pmToast('Pilih file gambar (JPG, PNG, WEBP).', 'error'); return; }
+  if (!pmDraft) { input.value = ''; return; }
+
+  pmSetBusy(true);
+  let added = 0;
+  for (let k = 0; k < files.length; k++) {
+    const f = files[k];
+    if (pmDraft.fotos.length >= PM_MAX_FOTOS) {
+      pmToast('Maksimal ' + PM_MAX_FOTOS + ' foto per pengumuman.', 'error');
+      break;
+    }
+    if (f.size > 12 * 1024 * 1024) continue;
+    const src = await new Promise(res => pmCompress(f, res));
+    if (src) { pmDraft.fotos.push(src); added++; }
+  }
+  pmSetBusy(false);
+  input.value = '';
+  pmRenderFotoGrid();
+  if (added) pmToast(added + ' foto ditambahkan. Tekan Simpan untuk menerapkan.', 'ok');
+}
+
+function pmSimpan() {
+  if (!pmDraft) return;
+  pmDraftInput();
+  pmDraft.judul = (pmDraft.judul || '').trim();
+  pmDraft.isi = (pmDraft.isi || '').trim();
+
+  if (!pmDraft.fotos.length) {
+    pmToast('Tambahkan minimal satu foto dulu.', 'error');
+    return;
+  }
+
+  const data = pmNormalize(pmDraft);
+  const before = pmItems.map(x => pmNormalize(x));
+  if (pmEditingId) {
+    const idx = pmItems.findIndex(x => x.id === pmEditingId);
+    if (idx >= 0) pmItems[idx] = data;
+    else pmItems.push(data);
+  } else {
+    pmItems.push(data);
+  }
+
+  if (!pmSaveRaw(pmItems)) { pmItems = before; return; }
+
+  pmEditingId = data.id;
+  pmDraft = { id: data.id, judul: data.judul, isi: data.isi, aktif: data.aktif, ts: data.ts, fotos: data.fotos.slice() };
+  document.getElementById('pmHapusBtn').classList.remove('hidden');
+  pmRenderList();
+  renderPengumuman();
+  pmToast('Pengumuman disimpan dan tampil di beranda.', 'ok');
+}
+
+function pmHapus() {
+  if (!pmEditingId) return;
+  if (!window.confirm('Hapus pengumuman ini? Tindakan tidak bisa dibatalkan.')) return;
+  const before = pmItems.map(x => pmNormalize(x));
+  pmItems = pmItems.filter(x => x.id !== pmEditingId);
+  if (!pmSaveRaw(pmItems)) { pmItems = before; return; }
+  pmEditingId = null;
+  pmDraft = null;
+  pmRenderList();
+  renderPengumuman();
+  if (pmItems.length) pmOpenItem(pmItems[0].id);
+  else pmShowEmpty();
+  pmToast('Pengumuman dihapus.', 'ok');
+}
+
+function pmToast(msg, kind) {
+  let host = document.getElementById('pmToastHost');
+  if (!host) {
+    host = document.createElement('div');
+    host.id = 'pmToastHost';
+    host.className = 'pm-toast-host';
+    document.body.appendChild(host);
+  }
+  const el = document.createElement('div');
+  el.className = 'pm-toast' + (kind === 'error' ? ' pm-toast-error' : ' pm-toast-ok');
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 260);
+  }, 2600);
+}
+
