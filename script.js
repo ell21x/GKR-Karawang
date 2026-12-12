@@ -200,30 +200,6 @@ document.addEventListener("DOMContentLoaded", () => {
     active.classList.add('is-active');
     const dot = pmDotEls()[slideIndex - 1];
     if (dot) dot.classList.add('active-dot', 'active');
-
-    // Keterangan di bawah foto (tidak menutupi isi poster)
-    const cap = document.getElementById('pmCaption');
-    if (cap) {
-      const judul = active.getAttribute('data-judul') || '';
-      const isi = active.getAttribute('data-isi') || '';
-      if (judul || isi) {
-        cap.classList.remove('hidden');
-        cap.innerHTML = '';
-        if (judul) {
-          const st = document.createElement('strong');
-          st.textContent = judul;
-          cap.appendChild(st);
-        }
-        if (isi) {
-          const sp = document.createElement('span');
-          sp.textContent = isi;
-          cap.appendChild(sp);
-        }
-      } else {
-        cap.innerHTML = '';
-        cap.classList.add('hidden');
-      }
-    }
   }
 
   function stopSlideAuto() {
@@ -3036,8 +3012,8 @@ function renderPengumuman() {
   }
 
   wrap.innerHTML = slides.map((s, i) => `
-    <div class="slide fade${i === 0 ? ' is-active' : ''}" data-judul="${pmEsc(s.judul)}" data-isi="${pmEsc(s.isi)}">
-      <img src="${s.src}" alt="${pmEsc(s.judul || 'Pengumuman paroki')}"${i === 0 ? '' : ' loading="lazy"'}>
+    <div class="slide fade${i === 0 ? ' is-active' : ''}">
+      <img src="${s.src}" alt="Pengumuman paroki"${i === 0 ? '' : ' loading="lazy"'}>
     </div>`).join('') + (slides.length > 1 ? `
     <button class="pm-nav prev" type="button" onclick="plusSlides(-1)" aria-label="Pengumuman sebelumnya">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
@@ -3093,7 +3069,7 @@ function pmRenderList() {
     return `<button class="pm-list-item${active}${off}" type="button" onclick="pmOpenItem('${it.id}')">
       <span class="pm-li-thumb">${cover ? `<img src="${cover}" alt="">` : '<span class="pm-li-noimg">▤</span>'}</span>
       <span class="pm-li-main">
-        <span class="pm-li-title">${pmEsc(it.judul || 'Tanpa judul')}</span>
+        <span class="pm-li-title">Pengumuman ${idx + 1}</span>
         <span class="pm-li-meta">${it.fotos.length} foto · ${it.aktif ? 'Tampil' : 'Disembunyikan'}</span>
       </span>
       <span class="pm-li-index">${idx + 1}</span>
@@ -3110,12 +3086,9 @@ function pmOpenItem(id) {
   const form = document.getElementById('pmForm');
   if (empty) empty.classList.add('hidden');
   if (form) form.classList.remove('hidden');
-  document.getElementById('pmJudul').value = pmDraft.judul;
-  document.getElementById('pmIsi').value = pmDraft.isi;
   document.getElementById('pmAktif').checked = pmDraft.aktif;
   document.getElementById('pmHapusBtn').classList.remove('hidden');
   document.getElementById('pmSimpanBtn').classList.remove('hidden');
-  pmUpdateCount();
   pmRenderFotoGrid();
   pmRenderList();
 }
@@ -3127,51 +3100,48 @@ function pmBaru() {
   const form = document.getElementById('pmForm');
   if (empty) empty.classList.add('hidden');
   if (form) form.classList.remove('hidden');
-  document.getElementById('pmJudul').value = '';
-  document.getElementById('pmIsi').value = '';
   document.getElementById('pmAktif').checked = true;
   document.getElementById('pmHapusBtn').classList.add('hidden');
   document.getElementById('pmSimpanBtn').classList.remove('hidden');
-  pmUpdateCount();
   pmRenderFotoGrid();
   pmRenderList();
-  setTimeout(() => {
-    const j = document.getElementById('pmJudul');
-    if (j) j.focus();
-  }, 60);
 }
 
 function pmDraftInput() {
   if (!pmDraft) return;
-  const j = document.getElementById('pmJudul');
-  const i = document.getElementById('pmIsi');
   const a = document.getElementById('pmAktif');
-  pmDraft.judul = j ? j.value : pmDraft.judul;
-  pmDraft.isi = i ? i.value : pmDraft.isi;
   pmDraft.aktif = a ? a.checked : pmDraft.aktif;
-  pmUpdateCount();
-}
-
-function pmUpdateCount() {
-  const i = document.getElementById('pmIsi');
-  const c = document.getElementById('pmIsiCount');
-  if (c && i) c.textContent = i.value.length + '/160';
 }
 
 function pmRenderFotoGrid() {
   const grid = document.getElementById('pmFotoGrid');
   if (!grid) return;
   const fotos = pmDraft ? pmDraft.fotos : [];
-  if (!fotos.length) {
-    grid.innerHTML = '<div class="pm-foto-empty">Belum ada foto. Tambahkan minimal satu foto agar tampil di beranda.</div>';
-    return;
-  }
-  grid.innerHTML = fotos.map((src, i) => `
+  const canAdd = fotos.length < PM_MAX_FOTOS;
+
+  grid.classList.toggle('is-empty', fotos.length === 0);
+  const countEl = document.getElementById('pmFotoCount');
+  if (countEl) countEl.textContent = fotos.length + '/' + PM_MAX_FOTOS;
+
+  let html = fotos.map((src, i) => `
     <div class="pm-foto-item">
       <img src="${src}" alt="Foto ${i + 1}">
       ${i === 0 ? '<span class="pm-foto-cover">Sampul</span>' : ''}
       <button type="button" class="pm-foto-del" onclick="pmHapusFoto(${i})" title="Hapus foto" aria-label="Hapus foto">✕</button>
     </div>`).join('');
+
+  if (canAdd) {
+    html += `
+    <button type="button" class="pm-foto-add" onclick="document.getElementById('pmFileInput').click()">
+      <span class="pm-foto-add-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.7" cy="8.7" r="1.6"/><path d="M21 15.5 16.5 11 6 21"/></svg>
+      </span>
+      <span class="pm-foto-add-label">Ambil dari Media</span>
+      <span class="pm-foto-add-sub">Pilih dari galeri perangkat</span>
+    </button>`;
+  }
+
+  grid.innerHTML = html;
 }
 
 function pmTambahFoto(src) {
@@ -3193,11 +3163,6 @@ function pmHapusFoto(i) {
   if (!pmDraft) return;
   pmDraft.fotos.splice(i, 1);
   pmRenderFotoGrid();
-}
-
-function pmPilihGaleri() {
-  if (!pmDraft) return;
-  bukaGaleriSlot(-1, 'pm');
 }
 
 function pmCompress(file, cb) {

@@ -1109,8 +1109,6 @@
         </button>
       </div>
 
-      <div class="pm-caption hidden" id="pmCaption"></div>
-
       <div class="dots-box pm-dots" id="pmDots">
         <button class="dot active-dot" type="button" onclick="currentSlide(1)" aria-label="Foto 1"></button>
         <button class="dot" type="button" onclick="currentSlide(2)" aria-label="Foto 2"></button>
@@ -1823,8 +1821,13 @@
       <div class="ep-header-left">
         <div class="ep-header-title">
           <span class="ep-badge ep-badge-green">Kelola Beranda</span>
-          <h2>Pengumuman</h2>
-          <p class="ep-header-sub">Tampil sebagai galeri geser di beranda. Satu pengumuman bisa berisi beberapa foto.</p>
+          <h2 class="pm-title">
+            <span class="pm-title-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.7" cy="8.7" r="1.6"/><path d="M21 15.5 16.5 11 6 21"/></svg>
+            </span>
+            Pengumuman
+          </h2>
+          <p class="ep-header-sub">Galeri foto beranda — ambil foto langsung dari media perangkat Anda.</p>
         </div>
       </div>
       <button class="ep-close" onclick="editorTutup('pengumuman')" title="Tutup">✕</button>
@@ -1853,34 +1856,25 @@
         </div>
 
         <div id="pmForm" class="hidden">
-          <div class="ep-field">
-            <label for="pmJudul">Judul <span class="pm-optional">opsional</span></label>
-            <input type="text" id="pmJudul" maxlength="70" placeholder="Contoh: Jadwal Misa Natal 2026" oninput="pmDraftInput()">
+          <div class="pm-foto-head">
+            <span class="ep-section-label">Foto Pengumuman</span>
+            <span class="pm-foto-count" id="pmFotoCount">0/12</span>
           </div>
-          <div class="ep-field">
-            <label for="pmIsi">Keterangan <span class="ep-counter" id="pmIsiCount">0/160</span></label>
-            <textarea id="pmIsi" rows="3" maxlength="160" placeholder="Tambahkan keterangan singkat..." oninput="pmDraftInput()"></textarea>
-          </div>
+          <p class="pm-foto-hint">Foto pertama otomatis menjadi sampul. Anda bisa memilih beberapa foto sekaligus.</p>
 
-          <div class="ep-section-label">Foto <span class="pm-optional">— bisa lebih dari satu</span></div>
-          <div id="pmFotoGrid" class="pm-foto-grid"></div>
-          <div class="pm-foto-actions">
-            <button class="pm-ghost-btn" onclick="pmPilihGaleri()">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              Pilih dari Galeri
-            </button>
-            <button class="pm-ghost-btn" onclick="document.getElementById('pmFileInput').click()">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              Unggah dari Perangkat
-            </button>
-            <input type="file" id="pmFileInput" accept="image/*" multiple hidden onchange="pmUploadFoto(this)">
-          </div>
+          <div id="pmFotoGrid" class="pm-foto-grid is-empty"></div>
+          <input type="file" id="pmFileInput" accept="image/*" multiple hidden onchange="pmUploadFoto(this)">
 
-          <label class="pm-switch">
-            <input type="checkbox" id="pmAktif" checked onchange="pmDraftInput()">
-            <span class="pm-switch-track"><span class="pm-switch-thumb"></span></span>
-            <span class="pm-switch-text">Tampilkan di beranda</span>
-          </label>
+          <div class="pm-switch-row">
+            <div class="pm-switch-copy">
+              <strong>Tampilkan di beranda</strong>
+              <span>Matikan untuk menyembunyikan tanpa menghapus foto.</span>
+            </div>
+            <label class="pm-switch">
+              <input type="checkbox" id="pmAktif" checked onchange="pmDraftInput()">
+              <span class="pm-switch-track"><span class="pm-switch-thumb"></span></span>
+            </label>
+          </div>
         </div>
       </section>
     </div>
