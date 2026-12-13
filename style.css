@@ -5204,39 +5204,256 @@ section.lokasi h2,
   display: flex; align-items: center; justify-content: center; padding: 20px;
 }
 .editor-modal-overlay.hidden { display: none; }
-.editor-modal-box {
-  background: #fff; border-radius: 22px; padding: 44px 36px 34px;
-  max-width: 380px; width: 100%; text-align: center;
-  box-shadow: 0 32px 100px rgba(0,0,0,0.45);
-  animation: epFadeUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+
+/* ── Kartu login editor ── */
+.elm-card {
+  position: relative;
+  width: 100%;
+  max-width: 424px;
+  padding: 38px 34px 24px;
+  background: #fffdfa;
+  border: 1px solid #ecdfcd;
+  border-radius: 22px;
+  text-align: center;
+  color: #3b2410;
+  box-shadow: 0 30px 80px rgba(16, 6, 0, 0.45);
+  animation: elmIn 0.32s cubic-bezier(0.22, 0.9, 0.3, 1) both;
 }
-.editor-modal-logo { font-size: 38px; margin-bottom: 14px; }
-.editor-modal-box h3 {
-  font-family: 'DM Serif Display', serif; font-size: 26px;
-  color: #2a1000; margin-bottom: 6px;
+@keyframes elmIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
-.editor-modal-box > p {
-  font-family: 'DM Sans', sans-serif; font-size: 13px;
-  color: #aaa; margin-bottom: 24px;
+
+.elm-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 32px; height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a8917a;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease, color 0.18s ease;
 }
-.editor-login-error {
-  background: #fff0f0; color: #c0392b; border: 1px solid #f5c6c6;
-  border-radius: 8px; padding: 8px 12px; margin-bottom: 12px;
-  font-family: 'DM Sans', sans-serif; font-size: 13px;
+.elm-close:hover { background: #f3ece1; color: #5a3a1c; }
+
+.elm-emblem {
+  width: 68px; height: 68px;
+  margin: 2px auto 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #ecdfcd;
+  box-shadow: 0 8px 20px rgba(122, 64, 16, 0.1), 0 0 0 4px #faf4ea;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
 }
-.editor-login-error.hidden { display: none; }
-.editor-login-btn {
-  width: 100%; padding: 13px; border: none; border-radius: 12px;
-  background: linear-gradient(135deg, #a0521a, #d4853c);
-  color: white; font-family: 'DM Sans', sans-serif;
-  font-size: 15px; font-weight: 700; cursor: pointer;
-  margin-bottom: 10px; transition: opacity 0.2s;
+.elm-emblem img {
+  width: 48px; height: 48px;
+  object-fit: contain;
+  display: block;
 }
-.editor-login-btn:hover { opacity: 0.88; }
-.editor-cancel-btn {
-  width: 100%; padding: 10px; background: transparent; border: none;
-  color: #bbb; font-family: 'DM Sans', sans-serif;
-  font-size: 13px; cursor: pointer;
+
+.elm-eyebrow {
+  display: block;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #b08347;
+  margin-bottom: 8px;
+}
+.elm-title {
+  font-family: 'Cinzel', 'DM Serif Display', serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+  color: #2f1a08;
+  margin: 0 0 8px;
+}
+.elm-sub {
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #8a7360;
+  max-width: 320px;
+  margin: 0 auto 22px;
+}
+
+.elm-field { text-align: left; margin-bottom: 13px; }
+.elm-field label {
+  display: block;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #9a8064;
+  margin-bottom: 6px;
+}
+.elm-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  background: #fff;
+  border: 1px solid #e6d8c4;
+  border-radius: 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.elm-input:focus-within {
+  border-color: #b8863b;
+  background: #fffefb;
+  box-shadow: 0 0 0 3px rgba(184, 134, 59, 0.14);
+}
+.elm-input.has-error {
+  border-color: #d98a7f;
+  box-shadow: 0 0 0 3px rgba(199, 62, 48, 0.1);
+}
+.elm-input-ico {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  flex-shrink: 0;
+  color: #b39a7d;
+}
+.elm-input-ico svg { width: 17px; height: 17px; }
+.elm-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px 0 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: #3b2410;
+}
+.elm-input input::placeholder {
+  color: #b9a892;
+  font-size: 13px;
+}
+.elm-eye {
+  width: 44px;
+  height: 100%;
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  background: transparent;
+  color: #a8917a;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: color 0.18s ease;
+}
+.elm-eye:hover { color: #6b4a28; }
+.elm-eye svg { width: 18px; height: 18px; }
+.elm-eye .eye-off { display: none; }
+.elm-eye.is-on .eye-on { display: none; }
+.elm-eye.is-on .eye-off { display: block; }
+
+/* Pesan error */
+.elm-card .editor-login-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  background: #fdf2f0;
+  color: #b23b2e;
+  border: 1px solid #f3d3cd;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin: 3px 0 13px;
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.elm-card .editor-login-error::before {
+  content: '!';
+  width: 17px; height: 17px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #c0392b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.elm-card .editor-login-error.hidden { display: none; }
+
+/* Tombol */
+.elm-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6b3a12, #a86a24);
+  color: #fff;
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(122, 64, 16, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.elm-submit:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(122, 64, 16, 0.26);
+}
+.elm-submit:active { transform: translateY(0); filter: none; }
+.elm-cancel {
+  width: 100%;
+  padding: 11px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #9a8064;
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.elm-cancel:hover { background: #faf3e8; color: #5a3a1c; }
+
+.elm-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #f1e7d8;
+  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.2px;
+  color: #b3a18c;
+}
+.elm-note svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+.elm-submit:focus-visible,
+.elm-cancel:focus-visible,
+.elm-close:focus-visible,
+.elm-eye:focus-visible {
+  outline: 2px solid rgba(184, 134, 59, 0.6);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .elm-card { padding: 32px 22px 20px; border-radius: 20px; }
+  .elm-title { font-size: 21px; }
+  .elm-emblem { width: 62px; height: 62px; }
+  .elm-emblem img { width: 42px; height: 42px; }
 }
 
 /* Toolbar */
@@ -5552,21 +5769,6 @@ section.lokasi h2,
   padding: 10px 22px !important; font-size: 13px !important;
   border-radius: 20px !important;
 }
-
-/* ── FORM GROUP (login modal) ── */
-.editor-form-group { margin-bottom: 16px; text-align: left; }
-.editor-form-group label {
-  display: block; font-family: 'DM Sans', sans-serif;
-  font-size: 11px; font-weight: 700; letter-spacing: 1px;
-  text-transform: uppercase; color: #7a5020; margin-bottom: 5px;
-}
-.editor-form-group input {
-  width: 100%; padding: 10px 14px;
-  border: 1.5px solid #e8d5b0; border-radius: 10px;
-  font-family: 'DM Sans', sans-serif; font-size: 14px; color: #2a1000;
-  background: #fdf8f0; outline: none; transition: border-color 0.2s;
-}
-.editor-form-group input:focus { border-color: #c8791e; }
 
 /* ── DETAIL MODAL (baca artikel) ── */
 .ep-detail-overlay {
@@ -8653,5 +8855,54 @@ body.editor-active #btnKeluarEditor { display: none !important; }
   }
   .pm-footer .ep-btn-secondary { flex: 0 0 auto; }
   .pm-footer .ep-btn-primary { flex: 1 1 auto; }
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE — urutan beranda:
+   Jadwal Misa → Pengumuman → Jadwal Sekretariat
+   (hanya tampil di layar kecil; desktop tidak berubah)
+══════════════════════════════════════════════ */
+.mob-schedule-slot { display: none; }
+
+@media (max-width: 768px) {
+  /* Sembunyikan tombol asli di sidebar agar tidak dobel */
+  .sidebar .jm-sidebar,
+  .sidebar .sk-sidebar { display: none !important; }
+
+  .mob-schedule-slot {
+    display: block !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+  }
+  .mob-schedule-slot.mob-schedule-sekretariat {
+    margin: 16px 0 22px !important;
+  }
+
+  .mob-schedule-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 18px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #5a2100, #8b4000) !important;
+    color: #fff !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 14px rgba(74, 36, 0, 0.16) !important;
+    transition: filter 0.2s ease, transform 0.15s ease !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mob-schedule-btn:hover { filter: brightness(1.08); }
+  .mob-schedule-btn:active { transform: scale(0.99); }
 }
 

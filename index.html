@@ -466,6 +466,15 @@
       box-shadow: 0 8px 24px rgba(43, 17, 64, .32) !important;
     }
 
+    body.advent-theme .mob-schedule-btn {
+      background: linear-gradient(135deg, #4a1f6e, #7b4fa8) !important;
+      box-shadow: 0 4px 16px rgba(43, 17, 64, .22) !important;
+    }
+    body.advent-theme .mob-schedule-btn:hover {
+      background: linear-gradient(135deg, #5b2c86, #9a6bc4) !important;
+      box-shadow: 0 8px 24px rgba(43, 17, 64, .32) !important;
+    }
+
     /* ── Label & aksen ── */
     body.advent-theme .sidebar-divider {
       color: #5b2c86 !important;
@@ -1087,6 +1096,11 @@
 
     <img src="OSC.jpeg" alt="100 Tahun Crosiers Paroki Kristus Raja Karawang" style="width:100%; margin-bottom:15px;">
 
+    <!-- MOBILE: tombol Jadwal Misa di atas Pengumuman -->
+    <div class="mob-schedule-slot mob-schedule-misa">
+      <button type="button" class="mob-schedule-btn" onclick="bukaFullscreenMisa()">Jadwal Misa</button>
+    </div>
+
     <!-- Slideshow Pengumuman -->
     <section class="lokasi pm-section" id="pengumuman">
       <div class="pm-sec-head">
@@ -1115,6 +1129,11 @@
         <button class="dot" type="button" onclick="currentSlide(3)" aria-label="Foto 3"></button>
       </div>
     </section>
+
+    <!-- MOBILE: tombol Jadwal Sekretariat di bawah Pengumuman -->
+    <div class="mob-schedule-slot mob-schedule-sekretariat">
+      <button type="button" class="mob-schedule-btn" onclick="showSekretariat()">Jadwal Sekretariat Paroki</button>
+    </div>
 
         <!-- KEGIATAN PASTORAL — ARTIKEL STYLE -->
     <section class="pastoral-artikel-section" id="kegiatan">
@@ -1381,7 +1400,7 @@
     <div class="sidebar-inner">
 
       <!-- 3 tombol utama -->
-      <div class="tombol-section">
+      <div class="tombol-section jm-sidebar">
         <button onclick="bukaFullscreenMisa()">Jadwal Misa</button>
       </div>
 
@@ -1389,7 +1408,7 @@
         <a href="ladaftarwilayah.html" class="btn-link">Daftar Wilayah Paroki</a>
       </div>
 
-      <div class="btn-box">
+      <div class="btn-box sk-sidebar">
         <button class="full-btn" onclick="showSekretariat()">Jadwal Sekretariat Paroki</button>
       </div>
 
@@ -1535,21 +1554,51 @@
 
 <!-- LOGIN MODAL -->
 <div id="editorLoginModal" class="editor-modal-overlay hidden">
-  <div class="editor-modal-box">
-    <div class="editor-modal-logo"></div>
-    <h3>Mode Editor</h3>
-    <p>Masuk untuk mengelola konten website</p>
-    <div class="editor-form-group">
-      <label>Username</label>
-      <input type="text" id="editorUsername" placeholder="masukan username anda" autocomplete="off">
+  <div class="elm-card" role="dialog" aria-modal="true" aria-labelledby="elmTitle">
+    <button type="button" class="elm-close" onclick="closeEditorLogin()" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="elm-emblem">
+      <img src="logoparoki.png" alt="Logo Paroki Kristus Raja Karawang">
     </div>
-    <div class="editor-form-group">
-      <label>Password</label>
-      <input type="password" id="editorPassword" placeholder="••••••••">
+    <span class="elm-eyebrow">Mode Editor</span>
+    <h3 class="elm-title" id="elmTitle">Selamat Datang</h3>
+    <p class="elm-sub">Silakan masukkan username dan password Anda untuk mengelola konten Paroki Kristus Raja Karawang.</p>
+
+    <div class="elm-field">
+      <label for="editorUsername">Username</label>
+      <div class="elm-input">
+        <span class="elm-input-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>
+        </span>
+        <input type="text" id="editorUsername" placeholder="Masukkan username" autocomplete="username" autocapitalize="none" spellcheck="false">
+      </div>
     </div>
+
+    <div class="elm-field">
+      <label for="editorPassword">Password</label>
+      <div class="elm-input">
+        <span class="elm-input-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
+        </span>
+        <input type="password" id="editorPassword" placeholder="Masukkan password" autocomplete="current-password">
+        <button type="button" class="elm-eye" id="elmEye" onclick="toggleEditorPassword()" aria-label="Tampilkan password">
+          <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.6"/><path d="M6.4 7.8A17 17 0 0 0 2.5 12s3.5 7 9.5 7a10 10 0 0 0 4.1-.9"/><path d="M10.2 10.2a2.6 2.6 0 0 0 3.6 3.6"/></svg>
+        </button>
+      </div>
+    </div>
+
     <div id="editorLoginError" class="editor-login-error hidden">Username atau password salah.</div>
-    <button class="editor-login-btn" onclick="doEditorLogin()">Masuk</button>
-    <button class="editor-cancel-btn" onclick="closeEditorLogin()">Batal</button>
+
+    <button class="elm-submit" onclick="doEditorLogin()">Masuk ke Editor</button>
+    <button class="elm-cancel" onclick="closeEditorLogin()">Batal</button>
+
+    <p class="elm-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      Akses khusus pengurus paroki
+    </p>
   </div>
 </div>
 

@@ -508,23 +508,70 @@ function doEditorLogin() {
     document.body.classList.add('editor-active');
     document.body.style.paddingTop = ''; // toolbar is now at bottom
     document.getElementById('editorLoginError').classList.add('hidden');
-    document.getElementById('editorUsername').value = '';
-    document.getElementById('editorPassword').value = '';
+    resetEditorLoginForm();
     toggleDelButtons(true);
     // FAB lama tidak dipakai lagi — semua aksi ada di dock editor
   } else {
     document.getElementById('editorLoginError').classList.remove('hidden');
+    ['editorUsername', 'editorPassword'].forEach(id => {
+      const el = document.getElementById(id);
+      const wrap = el ? el.closest('.elm-input') : null;
+      if (wrap) wrap.classList.add('has-error');
+    });
     document.getElementById('editorPassword').value = '';
     document.getElementById('editorPassword').focus();
   }
 }
 
+function toggleEditorPassword() {
+  const p = document.getElementById('editorPassword');
+  const eye = document.getElementById('elmEye');
+  if (!p) return;
+  const show = p.type === 'password';
+  p.type = show ? 'text' : 'password';
+  if (eye) {
+    eye.classList.toggle('is-on', show);
+    eye.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+  }
+}
+
+function resetEditorLoginForm() {
+  const u = document.getElementById('editorUsername');
+  const p = document.getElementById('editorPassword');
+  const err = document.getElementById('editorLoginError');
+  const eye = document.getElementById('elmEye');
+  if (u) { u.value = ''; }
+  if (p) { p.value = ''; p.type = 'password'; }
+  if (err) err.classList.add('hidden');
+  if (eye) { eye.classList.remove('is-on'); eye.setAttribute('aria-label', 'Tampilkan password'); }
+  document.querySelectorAll('#editorLoginModal .elm-input').forEach(w => w.classList.remove('has-error'));
+}
+
 function closeEditorLogin() {
   document.getElementById('editorLoginModal').classList.add('hidden');
-  document.getElementById('editorLoginError').classList.add('hidden');
-  document.getElementById('editorUsername').value = '';
-  document.getElementById('editorPassword').value = '';
+  resetEditorLoginForm();
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('editorLoginModal');
+  if (!modal) return;
+  ['editorUsername', 'editorPassword'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        doEditorLogin();
+      }
+    });
+    el.addEventListener('input', () => {
+      const err = document.getElementById('editorLoginError');
+      if (err) err.classList.add('hidden');
+      const wrap = el.closest('.elm-input');
+      if (wrap) wrap.classList.remove('has-error');
+    });
+  });
+});
 
 function doEditorLogout() {
   editorOn = false;
