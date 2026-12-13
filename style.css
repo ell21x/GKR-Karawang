@@ -8906,3 +8906,127 @@ body.editor-active #btnKeluarEditor { display: none !important; }
   .mob-schedule-btn:active { transform: scale(0.99); }
 }
 
+/* ══════════════════════════════════════════════
+   PANEL EDITOR MOBILE — layar penuh, aman di
+   semua ukuran HP (320–600px), footer tidak terpotong
+══════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .ep-overlay {
+    align-items: stretch !important;
+    padding: 0 !important;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden !important;
+  }
+
+  .ep-container,
+  .ep-container.pm-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    animation: epSheetUp 0.28s ease both !important;
+  }
+  @keyframes epSheetUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header ringkas agar isi dapat ruang lebih */
+  .ep-header {
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .ep-header-left { flex: 1 1 auto !important; min-width: 0 !important; align-items: center !important; }
+  .ep-header-title { min-width: 0 !important; gap: 3px !important; }
+  .ep-header h2 { font-size: 19px !important; }
+  .ep-header-sub { display: none !important; }
+  .ep-badge { font-size: 9px !important; letter-spacing: 0.9px !important; padding: 3px 9px !important; }
+  .pm-title { gap: 9px; }
+  .pm-title-ico { width: 32px; height: 32px; border-radius: 10px; }
+  .ep-close { width: 38px !important; height: 38px !important; font-size: 15px !important; }
+
+  /* Badan panel dapat digulir; footer tetap di bawah */
+  .ep-body,
+  .pm-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pm-form-col { padding: 14px 16px 18px !important; }
+  .pm-list-col {
+    padding: 10px 16px 12px !important;
+    max-height: none !important;
+  }
+  .pm-list-head { margin-bottom: 8px; }
+  .pm-list-item { min-width: 208px; max-width: 232px; }
+
+  /* Grid foto: 2–3 kolom rapi, tidak ada celah menggantung */
+  .pm-foto-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  /* Footer: tombol tidak meluber keluar layar */
+  .ep-footer {
+    flex-shrink: 0 !important;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)) !important;
+    background: rgba(255, 253, 250, 0.97) !important;
+    border-top: 1px solid #efe3d2 !important;
+    box-shadow: 0 -8px 20px rgba(90, 33, 0, 0.05) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .pm-footer {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .pm-footer .pm-danger-btn {
+    order: 0;
+    margin-right: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    border-radius: 11px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  .pm-footer .ep-btn-secondary,
+  .pm-footer .ep-btn-primary {
+    min-height: 44px !important;
+    border-radius: 11px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .pm-footer .ep-btn-secondary {
+    order: 1;
+    flex: 0 0 auto !important;
+    padding: 0 18px !important;
+  }
+  .pm-footer .ep-btn-primary {
+    order: 2;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    padding: 0 18px !important;
+    font-size: 13.5px !important;
+  }
+  .pm-footer .ep-btn-primary.hidden,
+  .pm-footer .pm-danger-btn.hidden { display: none !important; }
+}
+
+@media (max-width: 420px) {
+  .pm-foto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .pm-foto-grid.is-empty .pm-foto-add { min-height: 138px; }
+  .ep-header h2 { font-size: 18px !important; }
+  .pm-title-ico { width: 30px; height: 30px; }
+}
+
