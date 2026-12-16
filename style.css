@@ -9030,3 +9030,296 @@ body.editor-active #btnKeluarEditor { display: none !important; }
   .pm-title-ico { width: 30px; height: 30px; }
 }
 
+/* ══════════════════════════════════════════════
+   GALERI FOTO — hanya foto dari album
+   Footer selalu terlihat, pilihan jelas
+══════════════════════════════════════════════ */
+#galeriModal .galeri-box {
+  width: 100%;
+  max-width: 760px;
+  max-height: min(88dvh, 820px);
+  background: #fffdfa;
+  border: 1px solid #efe2cf;
+  border-radius: 24px;
+  box-shadow: 0 32px 90px rgba(20, 8, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: epFadeUp 0.28s ease both;
+}
+
+#galeriModal .galeri-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf4 100%);
+  border-bottom: 1px solid #f1e6d7;
+  flex-shrink: 0;
+}
+#galeriModal .galeri-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#galeriModal .galeri-eyebrow {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b08347;
+}
+#galeriModal .galeri-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a3a1c;
+  min-width: 0;
+}
+#galeriModal .galeri-bc-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a06a2c;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+#galeriModal .galeri-bc-root:hover { color: #7a4010; }
+#galeriModal .galeri-bc-root svg { flex-shrink: 0; }
+#galeriModal .galeri-bc-sep { color: #cbb69c; }
+#galeriModal .galeri-bc-cur { color: #3b2410; }
+#galeriModal .galeri-head .ep-close {
+  width: 38px !important;
+  height: 38px !important;
+  flex-shrink: 0;
+}
+
+#galeriModal .galeri-hint {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a8917a;
+  padding: 13px 24px 0;
+  margin: 0;
+}
+
+/* Area isi dapat digulir; footer tetap di bawah */
+#galeriModal #galeriAlbumView,
+#galeriModal #galeriFotoView {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#galeriModal #galeriAlbumView.hidden,
+#galeriModal #galeriFotoView.hidden { display: none !important; }
+
+/* Album */
+#galeriModal .galeri-album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  padding: 14px 24px 22px;
+  overflow: visible;
+}
+#galeriModal .galeri-album-card {
+  background: #ffffff;
+  border: 1px solid #ecdfcd;
+  border-radius: 16px;
+  padding: 18px 12px 15px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(122, 64, 16, 0.05);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+#galeriModal .galeri-album-card:hover {
+  border-color: #d9b483;
+  box-shadow: 0 8px 24px rgba(122, 64, 16, 0.12);
+  transform: translateY(-2px);
+}
+#galeriModal .galeri-album-icon { font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
+#galeriModal .galeri-album-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3b2410;
+}
+#galeriModal .galeri-album-count {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: #a8917a;
+  margin-top: 3px;
+}
+
+/* Foto */
+#galeriModal .galeri-foto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+  gap: 10px;
+  padding: 16px 24px 22px;
+  max-height: none;
+  overflow: visible;
+}
+#galeriModal .galeri-foto-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #f3e9db;
+  border: 2px solid transparent;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(90, 33, 0, 0.06);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+#galeriModal .galeri-foto-item:hover {
+  border-color: #d9b483;
+  transform: translateY(-1px);
+}
+#galeriModal .galeri-foto-item.selected {
+  border-color: #b5651d;
+  box-shadow: 0 0 0 3px rgba(181, 101, 29, 0.18);
+}
+#galeriModal .galeri-foto-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #b5651d;
+  color: #fff;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+#galeriModal .galeri-foto-item.selected .galeri-foto-check { display: flex; }
+#galeriModal .galeri-foto-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 16px 7px 6px;
+}
+@media (hover: none) {
+  #galeriModal .galeri-foto-item:hover { transform: none; }
+  #galeriModal .galeri-foto-name { opacity: 1; }
+}
+
+/* Footer */
+#galeriModal .galeri-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px calc(13px + env(safe-area-inset-bottom));
+  background: #fffdfa;
+  border-top: 1px solid #f1e6d7;
+  box-shadow: 0 -8px 20px rgba(90, 33, 0, 0.04);
+  flex-shrink: 0;
+}
+#galeriModal .galeri-selected-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a06a2c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#galeriModal .galeri-selected-label.is-empty { color: #b9a892; font-weight: 500; }
+#galeriModal .galeri-cancel-btn {
+  flex: 0 0 auto;
+  padding: 9px 18px;
+  border: 1px solid #e6d8c4;
+  border-radius: 11px;
+  background: #fff;
+  color: #7a5a3a;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+#galeriModal .galeri-cancel-btn:hover { background: #faf4ec; border-color: #d9c3a4; }
+#galeriModal .galeri-pakai-btn {
+  flex: 0 0 auto;
+  padding: 11px 24px !important;
+  border-radius: 11px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px rgba(122, 64, 16, 0.24) !important;
+  transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease !important;
+}
+#galeriModal .galeri-pakai-btn:not(:disabled):hover { filter: brightness(1.07); transform: translateY(-1px); }
+#galeriModal .galeri-pakai-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  filter: grayscale(0.35);
+}
+#galeriModal .galeri-cancel-btn:focus-visible,
+#galeriModal .galeri-pakai-btn:focus-visible,
+#galeriModal .galeri-foto-item:focus-visible,
+#galeriModal .galeri-album-card:focus-visible {
+  outline: 2px solid rgba(184, 134, 59, 0.6);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  #galeriModal .galeri-foto-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+
+@media (max-width: 600px) {
+  #galeriModal {
+    padding: 0 !important;
+    align-items: stretch !important;
+  }
+  #galeriModal .galeri-box {
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #galeriModal .galeri-head { padding: calc(12px + env(safe-area-inset-top)) 16px 12px; }
+  #galeriModal .galeri-hint { padding: 12px 16px 0; font-size: 11.5px; }
+  #galeriModal .galeri-album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 16px 18px;
+  }
+  #galeriModal .galeri-foto-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 16px 18px;
+  }
+  #galeriModal .galeri-foto-item { border-radius: 11px; }
+  #galeriModal .galeri-footer {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  #galeriModal .galeri-selected-label { font-size: 11.5px; }
+  #galeriModal .galeri-cancel-btn { padding: 9px 14px; }
+  #galeriModal .galeri-pakai-btn {
+    flex: 1 1 auto;
+    padding: 11px 16px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #galeriModal .galeri-foto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #galeriModal .galeri-footer { flex-wrap: wrap; }
+  #galeriModal .galeri-selected-label { flex: 1 1 100%; }
+  #galeriModal .galeri-pakai-btn { padding: 11px 12px !important; font-size: 12.5px !important; }
+}
+

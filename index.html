@@ -1941,37 +1941,32 @@
 <div id="galeriModal" class="editor-modal-overlay hidden">
   <div class="galeri-box">
     <div class="galeri-head">
-      <div class="galeri-breadcrumb" id="galeriBreadcrumb">
-        <span class="galeri-bc-root" onclick="galeriGoRoot()">📁 Album</span>
+      <div class="galeri-head-text">
+        <span class="galeri-eyebrow">Galeri Paroki</span>
+        <div class="galeri-breadcrumb" id="galeriBreadcrumb">
+          <span class="galeri-bc-root" onclick="galeriGoRoot()">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+            Album
+          </span>
+        </div>
       </div>
-      <button class="ep-close" onclick="closeGaleri()">✕</button>
+      <button class="ep-close" onclick="closeGaleri()" title="Tutup" aria-label="Tutup">✕</button>
     </div>
 
-    <!-- UPLOAD FOTO LOKAL — PROFESSIONAL DROPZONE -->
-    <div class="galeri-dropzone" id="galeriDropzone" onclick="document.getElementById('galeriFileInput').click()">
-      <input type="file" id="galeriFileInput" accept="image/*" style="display:none" onchange="galeriUploadLokal(this)">
-      <div class="galeri-drop-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="32" height="32"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      </div>
-      <div class="galeri-drop-title">Drag &amp; drop foto di sini</div>
-      <div class="galeri-drop-sub">atau <span class="galeri-drop-browse">pilih dari perangkat</span></div>
-      <div class="galeri-drop-types">JPG, PNG, WEBP — maks. 10MB</div>
-      <div class="galeri-drop-progress hidden" id="galeriDropProgress">
-        <div class="galeri-drop-bar" id="galeriDropBar"></div>
-      </div>
-    </div>
-    <div class="galeri-or-divider"><span>atau pilih dari album</span></div>
+    <p class="galeri-hint" id="galeriHint">Pilih album, lalu pilih foto yang ingin digunakan.</p>
+
+    <!-- Tampilan galeri hanya foto dari album -->
 
     <div id="galeriAlbumView">
-      <p class="galeri-hint">Pilih album untuk melihat foto</p>
       <div class="galeri-album-grid" id="galeriAlbumGrid"></div>
     </div>
     <div id="galeriFotoView" class="hidden">
       <div class="galeri-foto-grid" id="galeriFotoGrid"></div>
     </div>
     <div class="galeri-footer">
-      <span id="galeriSelectedLabel" class="galeri-selected-label"></span>
-      <button class="ep-btn-primary galeri-pakai-btn" onclick="pakaiGambar()">Gunakan Foto</button>
+      <span id="galeriSelectedLabel" class="galeri-selected-label is-empty">Belum ada foto dipilih</span>
+      <button type="button" class="galeri-cancel-btn" onclick="closeGaleri()">Batal</button>
+      <button type="button" class="ep-btn-primary galeri-pakai-btn" id="galeriPakaiBtn" onclick="pakaiGambar()" disabled>Gunakan Foto</button>
     </div>
   </div>
 </div>

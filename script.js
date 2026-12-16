@@ -1023,12 +1023,26 @@ function galeriGoRoot() {
   renderGaleriAlbum();
 }
 
+const GALERI_BC_ROOT =
+  '<span class="galeri-bc-root" onclick="galeriGoRoot()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Album</span>';
+
+function galeriResetFooter() {
+  const label = document.getElementById('galeriSelectedLabel');
+  const btn = document.getElementById('galeriPakaiBtn');
+  if (label) {
+    label.textContent = 'Belum ada foto dipilih';
+    label.classList.add('is-empty');
+  }
+  if (btn) btn.disabled = true;
+}
+
 function renderGaleriAlbum() {
   document.getElementById('galeriAlbumView').classList.remove('hidden');
   document.getElementById('galeriFotoView').classList.add('hidden');
-  document.getElementById('galeriBreadcrumb').innerHTML =
-    `<span class="galeri-bc-root" onclick="galeriGoRoot()">📁 Album</span>`;
-  document.getElementById('galeriSelectedLabel').textContent = '';
+  document.getElementById('galeriBreadcrumb').innerHTML = GALERI_BC_ROOT;
+  const hintRoot = document.getElementById('galeriHint');
+  if (hintRoot) hintRoot.textContent = 'Pilih album, lalu pilih foto yang ingin digunakan.';
+  galeriResetFooter();
   document.getElementById('galeriAlbumGrid').innerHTML = GALERI_ALBUMS.map(a =>
     `<div class="galeri-album-card" onclick="galeriOpenAlbum('${a.id}')">
       <div class="galeri-album-icon">${a.icon}</div>
@@ -1046,10 +1060,12 @@ function galeriOpenAlbum(id) {
   document.getElementById('galeriAlbumView').classList.add('hidden');
   document.getElementById('galeriFotoView').classList.remove('hidden');
   document.getElementById('galeriBreadcrumb').innerHTML =
-    `<span class="galeri-bc-root" onclick="galeriGoRoot()">📁 Album</span>
+    `${GALERI_BC_ROOT}
      <span class="galeri-bc-sep">›</span>
-     <span class="galeri-bc-cur">${album.icon} ${album.nama}</span>`;
-  document.getElementById('galeriSelectedLabel').textContent = '';
+     <span class="galeri-bc-cur">${album.nama}</span>`;
+  const hintAlbum = document.getElementById('galeriHint');
+  if (hintAlbum) hintAlbum.textContent = 'Pilih foto, lalu tekan Gunakan Foto.';
+  galeriResetFooter();
 
   document.getElementById('galeriFotoGrid').innerHTML = album.foto.map(f =>
     `<div class="galeri-foto-item" data-src="${f.src}" onclick="galeriPilihFoto('${f.src}','${f.nama}',this)">
@@ -1064,7 +1080,13 @@ function galeriPilihFoto(src, nama, el) {
   document.querySelectorAll('.galeri-foto-item.selected').forEach(i => i.classList.remove('selected'));
   el.classList.add('selected');
   galeriSelectedSrc = src;
-  document.getElementById('galeriSelectedLabel').textContent = '✓ ' + nama;
+  const label = document.getElementById('galeriSelectedLabel');
+  if (label) {
+    label.textContent = '✓ ' + nama;
+    label.classList.remove('is-empty');
+  }
+  const btn = document.getElementById('galeriPakaiBtn');
+  if (btn) btn.disabled = false;
 }
 
 function pakaiGambar() {
